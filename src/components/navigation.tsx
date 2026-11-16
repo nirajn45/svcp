@@ -130,7 +130,7 @@ export default function Navigation() {
       subItems: [
         { name: "Anti Ragging Cell", href: "/committees/antiRagging" },
         {
-          name: "Student Grievance Redressal Committee (SGRC)",
+          name: "Student Grievance Redressal Committee",
           href: "/committees/student",
         },
         {

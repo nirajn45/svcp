@@ -3,12 +3,14 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
-  MessageSquare, FileText, ExternalLink, ChevronRight,
-  Users, Shield, BookOpen, CheckCircle2, Star, User,
+  Users, FileText, ExternalLink, ChevronRight,
+  Shield, CheckCircle2, User,
   Download, Eye, RefreshCw, ShieldCheck, Info
 } from "lucide-react";
 
-// ── Google Form URLs ─────────────────────────────────────────────────────────
+// ── Document & Form URLs ─────────────────────────────────────────────────────
+const SGRC_PDF_URL = "/documents/Student%20Grievance%20Redressal%20Committee%202026-27.pdf";
+const COMPLAINT_FORM_PDF_URL = "/documents/Complaint%20Form.pdf";
 const GOOGLE_FORM_PUBLIC_URL = "https://forms.gle/jWKguiWTSLT7okwG9";
 const GOOGLE_FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfa6248PDyCiqnh1AG3454AnzcetJd6Bd1GPwASiouiLg7U-g/viewform?embedded=true";
 
@@ -20,27 +22,20 @@ const fadeInUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
-const stagger = {
-  initial: {},
-  whileInView: { transition: { staggerChildren: 0.1 } },
-  viewport: { once: true },
-};
-
-// ── Data ─────────────────────────────────────────────────────────────────────
-
+// ── Committee Members Data (Source: Ref SVCP/CELL/2026/112, Dated 22/07/2026) ─
 const committeeMembers = [
   {
     sNo: 1,
     composition: "Chairperson",
-    compositionType: "chair",
+    type: "chair",
     members: [
-      { name: "Mr. Sarabjeet Singh", designation: "Dean - Student Welfare" },
+      { name: "Mr. Sarabjeet Singh", designation: "Dean (Student Welfare)" },
     ],
   },
   {
     sNo: 2,
     composition: "Senior Faculty Members",
-    compositionType: "faculty",
+    type: "faculty",
     members: [
       { name: "Dr. Swikriti",       designation: "Professor" },
       { name: "Dr. Meenakshi Rana", designation: "Associate Professor" },
@@ -50,36 +45,37 @@ const committeeMembers = [
   {
     sNo: 3,
     composition: "Students as Members",
-    compositionType: "student",
+    type: "student",
     members: [
       { name: "Mr. Nishikant Singh", designation: "B. Pharmacy 4th Year" },
-      { name: "Mr. Shubh Kumar",     designation: "B. Pharmacy 4th Year" },
+      { name: "Mr. Shubh Kumar",     designation: "B.Pharmacy 4th Year" },
     ],
   },
 ];
 
-const typeStyles: Record<string, {
-  badge: string; row: string; iconBg: string; iconText: string; border: string;
-}> = {
-  chair:   { badge: "bg-[#0F4C81] text-white",   row: "bg-[#0F4C81]/5",  iconBg: "bg-[#0F4C81]/10", iconText: "text-[#0F4C81]", border: "border-l-4 border-[#0F4C81]" },
-  faculty: { badge: "bg-[#F59E0B] text-white",    row: "bg-amber-50/60",  iconBg: "bg-amber-100",    iconText: "text-amber-700", border: "border-l-4 border-[#F59E0B]" },
-  student: { badge: "bg-emerald-600 text-white",  row: "bg-emerald-50/60",iconBg: "bg-emerald-100",  iconText: "text-emerald-700", border: "border-l-4 border-emerald-600" },
+const categoryStyles: Record<string, { badge: string; border: string }> = {
+  chair:   { badge: "bg-[#0F4C81] text-white", border: "border-l-4 border-[#0F4C81]" },
+  faculty: { badge: "bg-[#F59E0B] text-white", border: "border-l-4 border-[#F59E0B]" },
+  student: { badge: "bg-emerald-700 text-white", border: "border-l-4 border-emerald-700" },
 };
 
-const objectives = [
-  { icon: MessageSquare, text: "Develop a responsive and accountable attitude among all students." },
-  { icon: Shield,        text: "Maintain a harmonious educational atmosphere in the institute." },
-  { icon: BookOpen,      text: "Ensure timely redressal of student grievances as per UGC norms." },
-  { icon: CheckCircle2,  text: "Promote transparency, fairness and student welfare at all levels." },
+// ── Official Distribution List from PDF ──────────────────────────────────────
+const distributionList = [
+  "Honorable Chairman/President for their kind information",
+  "All Directors/Principals",
+  "All HODs",
+  "HR",
+  "All Committee Members",
+  "Concerned Official",
+  "Notice Board/ERP Login",
 ];
 
-// ── Page ─────────────────────────────────────────────────────────────────────
-
+// ── Page Component ───────────────────────────────────────────────────────────
 export default function StudentGrievancePage() {
   const [iframeKey, setIframeKey] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Smooth auto-scroll when visiting via #student-complaint-form or #complaint-form
+  // Auto-scroll handler for hash links (#student-complaint-form / #complaint-form)
   useEffect(() => {
     const scrollToSection = () => {
       const hash = window.location.hash;
@@ -91,7 +87,6 @@ export default function StudentGrievancePage() {
       }
     };
 
-    // Delay slightly to ensure component layout has stabilized
     const timer = setTimeout(scrollToSection, 150);
     window.addEventListener("hashchange", scrollToSection);
 
@@ -109,9 +104,8 @@ export default function StudentGrievancePage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans antialiased">
 
-      {/* ── HERO BANNER ─────────────────────────────────────────────────────── */}
+      {/* ── HERO BANNER (Matches ICC Page Layout) ────────────────────────────── */}
       <section className="relative bg-[#0F4C81] overflow-hidden">
-        {/* Decorative layers */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_50%,white,transparent_60%)]" />
         <div className="absolute -right-32 -top-32 w-[500px] h-[500px] rounded-full bg-[#F59E0B]/10 blur-3xl" />
         <div className="absolute -left-20 bottom-0 w-80 h-80 rounded-full bg-white/5 blur-3xl" />
@@ -140,46 +134,51 @@ export default function StudentGrievancePage() {
               className="flex items-start gap-5"
             >
               <div className="w-16 h-16 rounded-2xl bg-[#F59E0B]/20 border border-[#F59E0B]/30 flex items-center justify-center shrink-0 shadow-lg">
-                <MessageSquare className="w-8 h-8 text-[#F59E0B]" />
+                <Users className="w-8 h-8 text-[#F59E0B]" />
               </div>
               <div>
-                <span className="text-[#F59E0B] font-bold text-xs uppercase tracking-widest block mb-2">
-                  Academic Session 2026–27
+                <span className="inline-flex items-center gap-2 bg-[#F59E0B]/20 border border-[#F59E0B]/30 text-[#F59E0B] font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                  <Shield className="w-3.5 h-3.5" />
+                  UGC Regulations 2018 Compliant
                 </span>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
                   Student Grievance
-                  <span className="block text-[#F59E0B]">Redressal Committee</span>
+                  <span className="block text-[#F59E0B]">Redressal Committee (SGRC)</span>
                 </h1>
-                <p className="text-white/70 text-sm mt-2 font-medium tracking-wide">
-                  SGRC &nbsp;·&nbsp; As per UGC Regulations 2018 &nbsp;·&nbsp; Ref: SVCP/CELL/2026/112 (Dated 22/07/2026)
+                <p className="text-white/70 text-sm mt-2">
+                  Session <span className="text-white font-semibold">2026–27</span> &nbsp;·&nbsp; Ref: <span className="text-white font-semibold">SVCP/CELL/2026/112</span> &nbsp;·&nbsp; Dated: <span className="text-white font-semibold">22/07/2026</span>
                 </p>
               </div>
             </motion.div>
 
-            {/* PDF Button */}
-            <motion.a
-              href="/documents/Student%20Grievance%20Redressal%20Committee%202026-27.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Action Button */}
+            <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              whileHover={{ scale: 1.04, y: -2 }}
-              className="inline-flex items-center gap-3 bg-[#F59E0B] hover:bg-[#d97706] text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-all duration-300 text-sm shrink-0 group"
+              className="shrink-0"
             >
-              <FileText className="w-5 h-5" />
-              View SGRC 2026-27 PDF
-              <ExternalLink className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-            </motion.a>
+              <motion.a
+                href={SGRC_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.04, y: -2 }}
+                className="inline-flex items-center gap-3 bg-[#F59E0B] hover:bg-[#d97706] text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-all duration-300 text-sm group"
+              >
+                <FileText className="w-5 h-5" />
+                View Official SGRC PDF
+                <ExternalLink className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+              </motion.a>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── MANDATE STRIP ───────────────────────────────────────────────────── */}
+      {/* ── OFFICIAL OFFICE ORDER (Matches ICC Notice Strip Layout) ──────────── */}
       <section className="bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
           <motion.div {...fadeInUp} className="flex items-start gap-4">
-            <div className="w-1 min-h-[60px] bg-[#F59E0B] rounded-full shrink-0 mt-1" />
+            <div className="w-1 min-h-[56px] bg-[#0F4C81] rounded-full shrink-0 mt-1" />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <h2 className="text-sm font-bold text-[#0F4C81] uppercase tracking-wide">Official Office Order</h2>
@@ -190,30 +189,28 @@ export default function StudentGrievancePage() {
               </div>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-5xl">
                 The following composition of the Student Grievance Redressal Committee has been approved as per{" "}
-                <strong className="text-gray-800">UGC (Grievance Redressal of Students) Regulations, 2018</strong> for
-                the academic session <strong>2026–27</strong> to develop a responsive and accountable attitude among all students
-                in order to maintain a harmonious educational atmosphere in the institute.
+                <strong>UGC (Grievance Redressal of Students) regulations, 2018</strong> for the academic session{" "}
+                <strong>2026–27</strong> to develop a responsive and accountable attitude among all the students in order to
+                maintain a harmonious educational atmosphere in the institute.
               </p>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ── MAIN CONTENT ────────────────────────────────────────────────────── */}
+      {/* ── MAIN CONTENT (Matches ICC Page Layout) ──────────────────────────── */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10">
 
-            {/* ── LEFT: Committee Table ── */}
+            {/* ── LEFT COLUMN: Committee Table & Official Notification ── */}
             <div className="lg:col-span-8 space-y-10">
-
-              {/* Section Header */}
               <motion.div {...fadeInUp}>
                 <div className="flex items-center gap-3 mb-6">
                   <Users className="w-5 h-5 text-[#0F4C81]" />
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black text-gray-900">
-                      Composition of SGRC — 2026–27
+                      Composition of Student Grievance Redressal Committee (2026–27)
                     </h2>
                     <div className="w-14 h-1 bg-[#F59E0B] rounded-full mt-2" />
                   </div>
@@ -224,49 +221,57 @@ export default function StudentGrievancePage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-[#0F4C81] text-white">
-                        <th className="px-6 py-4 text-left font-bold text-xs uppercase tracking-wider w-16">S. No.</th>
-                        <th className="px-6 py-4 text-left font-bold text-xs uppercase tracking-wider w-60">Composition</th>
-                        <th className="px-6 py-4 text-left font-bold text-xs uppercase tracking-wider">Name</th>
-                        <th className="px-6 py-4 text-left font-bold text-xs uppercase tracking-wider">Designation</th>
+                        <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wider w-16">S. No.</th>
+                        <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wider w-64">Composition of SGRC</th>
+                        <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wider">Name & Designation</th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-100">
-                      {committeeMembers.map((row) => {
-                        const s = typeStyles[row.compositionType];
-                        return row.members.map((member, mIdx) => (
+                    <tbody className="divide-y divide-gray-100 bg-white">
+                      {committeeMembers.map((group) => {
+                        const style = categoryStyles[group.type];
+                        return group.members.map((member, mIdx) => (
                           <motion.tr
-                            key={`${row.sNo}-${mIdx}`}
+                            key={`${group.sNo}-${mIdx}`}
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: mIdx * 0.06 }}
-                            className={`hover:bg-gray-50 transition-colors duration-200 ${mIdx === 0 ? s.border.split(" ")[0] + " " + s.border.split(" ")[1] : ""}`}
+                            transition={{ duration: 0.4, delay: (group.sNo + mIdx) * 0.04 }}
+                            className={`transition-colors duration-200 hover:bg-gray-50 ${mIdx === 0 ? style.border : ""}`}
                           >
-                            {/* S.No — rowspan on first member */}
+                            {/* S. No. — rendered with rowSpan on first row */}
                             {mIdx === 0 && (
-                              <td className="px-6 py-5 font-black text-[#0F4C81] text-base align-top" rowSpan={row.members.length}>
-                                {row.sNo}
+                              <td
+                                className="px-5 py-4 font-black text-[#0F4C81] text-base align-top"
+                                rowSpan={group.members.length}
+                              >
+                                {group.sNo}.
                               </td>
                             )}
-                            {/* Composition — rowspan on first member */}
+
+                            {/* Composition of SGRC — rendered with rowSpan on first row */}
                             {mIdx === 0 && (
-                              <td className="px-6 py-5 align-top" rowSpan={row.members.length}>
-                                <span className={`inline-block px-3 py-1.5 rounded-lg text-xs font-bold ${s.badge}`}>
-                                  {row.composition}
+                              <td
+                                className="px-5 py-4 align-top"
+                                rowSpan={group.members.length}
+                              >
+                                <span className={`inline-block px-3 py-1.5 rounded-lg text-xs font-bold ${style.badge}`}>
+                                  {group.composition}
                                 </span>
                               </td>
                             )}
-                            {/* Name */}
-                            <td className="px-6 py-5">
+
+                            {/* Name & Designation */}
+                            <td className="px-5 py-4">
                               <div className="flex items-center gap-3">
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${s.iconBg}`}>
-                                  <User className={`w-4 h-4 ${s.iconText}`} />
+                                <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                                  <User className="w-4 h-4 text-[#0F4C81]" />
                                 </div>
-                                <span className="font-bold text-gray-900">{member.name}</span>
+                                <div>
+                                  <p className="font-bold text-gray-900 text-sm">{member.name}</p>
+                                  <p className="text-gray-500 text-xs mt-0.5">{member.designation}</p>
+                                </div>
                               </div>
                             </td>
-                            {/* Designation */}
-                            <td className="px-6 py-5 text-gray-500 text-sm">{member.designation}</td>
                           </motion.tr>
                         ));
                       })}
@@ -274,35 +279,28 @@ export default function StudentGrievancePage() {
                   </table>
                 </div>
 
-                {/* ── Mobile Cards ── */}
-                <div className="sm:hidden space-y-4">
-                  {committeeMembers.map((row) => {
-                    const s = typeStyles[row.compositionType];
+                {/* ── Mobile Cards (Matches ICC Mobile Card Style) ── */}
+                <div className="sm:hidden space-y-3">
+                  {committeeMembers.map((group) => {
+                    const style = categoryStyles[group.type];
                     return (
                       <div
-                        key={row.sNo}
-                        className={`rounded-2xl border border-gray-200 overflow-hidden shadow-sm ${s.border}`}
+                        key={group.sNo}
+                        className={`rounded-xl border border-gray-200 overflow-hidden bg-white p-4 shadow-sm ${style.border}`}
                       >
-                        {/* Card header */}
-                        <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-100">
-                          <span className="w-7 h-7 rounded-full bg-[#0F4C81] text-white font-black text-xs flex items-center justify-center shrink-0">
-                            {row.sNo}
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="w-6 h-6 rounded-full bg-[#0F4C81] text-white font-bold text-xs flex items-center justify-center">
+                            {group.sNo}
                           </span>
-                          <span className={`px-3 py-1 rounded-md text-xs font-bold ${s.badge}`}>
-                            {row.composition}
+                          <span className={`px-2.5 py-0.5 rounded text-[11px] font-bold ${style.badge}`}>
+                            {group.composition}
                           </span>
                         </div>
-                        {/* Members */}
                         <div className="divide-y divide-gray-100">
-                          {row.members.map((member, mIdx) => (
-                            <div key={mIdx} className="flex items-center gap-3 px-4 py-3 bg-white">
-                              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${s.iconBg}`}>
-                                <User className={`w-4 h-4 ${s.iconText}`} />
-                              </div>
-                              <div>
-                                <p className="font-bold text-gray-900 text-sm">{member.name}</p>
-                                <p className="text-gray-500 text-xs mt-0.5">{member.designation}</p>
-                              </div>
+                          {group.members.map((member, mIdx) => (
+                            <div key={mIdx} className="py-2.5 first:pt-0 last:pb-0">
+                              <h4 className="font-bold text-gray-900 text-sm">{member.name}</h4>
+                              <p className="text-gray-500 text-xs mt-0.5">{member.designation}</p>
                             </div>
                           ))}
                         </div>
@@ -312,110 +310,91 @@ export default function StudentGrievancePage() {
                 </div>
               </motion.div>
 
-              {/* Grievance Process */}
-              <motion.div {...fadeInUp} className="bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-r from-[#0F4C81] to-[#0a3a63] px-6 py-5">
-                  <h3 className="text-white font-black text-base uppercase tracking-wider">
-                    How to Submit a Grievance
-                  </h3>
-                  <p className="text-white/60 text-xs mt-1">Step-by-step process for students</p>
-                </div>
-                <div className="p-6">
-                  <div className="relative">
-                    {/* Vertical line */}
-                    <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#0F4C81] via-[#F59E0B] to-emerald-500 hidden sm:block" />
-                    <div className="space-y-5">
-                      {[
-                        { step: "01", title: "Identify the Grievance", desc: "Document your concern clearly — academic, administrative, or campus-related.", color: "bg-[#0F4C81]" },
-                        { step: "02", title: "Submit Written Complaint", desc: "Submit a written complaint to the SGRC Chairperson, submit online below, or drop it in the grievance box.", color: "bg-[#F59E0B]" },
-                        { step: "03", title: "SGRC Review", desc: "The committee reviews the grievance within the stipulated timeframe as per UGC norms.", color: "bg-emerald-600" },
-                        { step: "04", title: "Resolution & Redressal", desc: "A resolution is communicated to the student and appropriate action is taken.", color: "bg-purple-600" },
-                      ].map((s, i) => (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, x: -20 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: i * 0.1 }}
-                          className="flex items-start gap-4 sm:pl-10"
-                        >
-                          <div className={`w-9 h-9 rounded-full ${s.color} text-white font-black text-xs flex items-center justify-center shrink-0 shadow-md relative z-10 sm:-ml-10`}>
-                            {s.step}
-                          </div>
-                          <div className="bg-gray-50 hover:bg-gray-100 transition-colors rounded-xl p-4 flex-1 border border-gray-200">
-                            <h4 className="font-bold text-gray-900 text-sm">{s.title}</h4>
-                            <p className="text-gray-500 text-xs mt-1 leading-relaxed">{s.desc}</p>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+              {/* ── Official Notification & Dispatch Details (from PDF) ── */}
+              <motion.div {...fadeInUp} className="bg-white rounded-2xl border border-gray-200 shadow-lg p-6 sm:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 mb-5 gap-3">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#0F4C81]">Official Endorsement & Notification</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">Office of the Principal, Swami Vivekanand College of Pharmacy</p>
+                  </div>
+                  <div className="sm:text-right">
+                    <span className="text-sm font-bold text-gray-900 block">Dr. Manish Goswami</span>
+                    <span className="text-xs text-gray-500">Principal, SVCP</span>
                   </div>
                 </div>
-              </motion.div>
 
+                <div className="text-xs text-gray-600">
+                  <p className="font-bold text-gray-800 mb-3">
+                    Copy forwarded for information and necessary action (CC to):
+                  </p>
+                  <ul className="grid sm:grid-cols-2 gap-2.5">
+                    {distributionList.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-gray-700">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
             </div>
 
-            {/* ── RIGHT: Sidebar ── */}
+            {/* ── RIGHT COLUMN: Sidebar (Matches ICC Page Sidebar) ── */}
             <div className="lg:col-span-4 space-y-6">
 
-              {/* Quick Info Card */}
-              <motion.div {...fadeInUp} className="bg-[#0F4C81] rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
+              {/* Chairperson Card (Matches ICC Presiding Officer Card) */}
+              <motion.div
+                {...fadeInUp}
+                className="bg-gradient-to-br from-[#0F4C81] to-[#0a3a63] rounded-2xl p-6 text-white shadow-xl relative overflow-hidden"
+              >
                 <div className="absolute -top-6 -right-6 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
                 <div className="relative">
                   <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-4">
-                    <Star className="w-5 h-5 text-[#F59E0B] fill-[#F59E0B]" />
+                    <Users className="w-5 h-5 text-[#F59E0B]" />
                   </div>
-                  <h3 className="text-base font-black uppercase tracking-wide mb-4">Committee At a Glance</h3>
-                  {[
-                    { label: "Regulation", value: "UGC 2018" },
-                    { label: "Session",    value: "2026–27" },
-                    { label: "Order Ref",  value: "SVCP/CELL/2026/112" },
-                    { label: "Chairperson", value: "Mr. Sarabjeet Singh" },
-                    { label: "Total Members", value: "6" },
-                  ].map((item, i) => (
-                    <div key={i} className={`flex justify-between items-center py-3 ${i < 4 ? "border-b border-white/10" : ""}`}>
-                      <span className="text-white/60 text-xs font-medium">{item.label}</span>
-                      <span className="text-white font-bold text-sm text-right">{item.value}</span>
-                    </div>
-                  ))}
+                  <span className="text-[#F59E0B] text-xs uppercase font-bold tracking-wider">
+                    Chairperson — SGRC
+                  </span>
+                  <h3 className="text-xl font-black mt-1">Mr. Sarabjeet Singh</h3>
+                  <p className="text-white/80 text-xs mb-4">Dean (Student Welfare), SVCP</p>
+                  <div className="pt-4 border-t border-white/20 text-xs text-white/70">
+                    Academic Session: <span className="text-white font-bold">2026–27</span>
+                  </div>
                 </div>
               </motion.div>
 
-              {/* Objectives */}
-              <motion.div
-                variants={stagger}
-                initial="initial"
-                whileInView="whileInView"
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden"
-              >
-                <div className="bg-[#F59E0B] px-5 py-4 flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-white" />
-                  <h3 className="text-white font-black text-sm uppercase tracking-wider">Key Objectives</h3>
-                </div>
-                <div className="p-5 space-y-4">
-                  {objectives.map((obj, i) => {
-                    const Icon = obj.icon;
-                    return (
-                      <motion.div
-                        key={i}
-                        variants={fadeInUp}
-                        className="flex items-start gap-3 group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-[#0F4C81]/10 flex items-center justify-center shrink-0 group-hover:bg-[#0F4C81] transition-colors duration-300">
-                          <Icon className="w-4 h-4 text-[#0F4C81] group-hover:text-white transition-colors duration-300" />
-                        </div>
-                        <p className="text-gray-600 text-xs leading-relaxed mt-1">{obj.text}</p>
-                      </motion.div>
-                    );
-                  })}
+              {/* Statutory Framework Card (Matches ICC Statutory Card) */}
+              <motion.div {...fadeInUp} className="bg-white rounded-2xl border border-gray-200 shadow-md p-6">
+                <h4 className="font-bold text-[#0F4C81] text-base mb-2">Statutory Framework</h4>
+                <p className="text-gray-600 text-xs leading-relaxed mb-4">
+                  Constituted as per <strong>UGC (Grievance Redressal of Students) regulations, 2018</strong> for the
+                  academic session <strong>2026–27</strong> to develop a responsive and accountable attitude among all students
+                  in order to maintain a harmonious educational atmosphere in the institute.
+                </p>
+                <div className="bg-gray-50 rounded-xl p-3.5 text-[11px] text-gray-600 space-y-1.5">
+                  <div className="flex justify-between">
+                    <strong className="text-gray-700">Academic Session:</strong>
+                    <span>2026–27</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <strong className="text-gray-700">Office Order Ref:</strong>
+                    <span>SVCP/CELL/2026/112</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <strong className="text-gray-700">Date of Issue:</strong>
+                    <span>22/07/2026</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <strong className="text-gray-700">Issuing Authority:</strong>
+                    <span>Principal, SVCP</span>
+                  </div>
                 </div>
               </motion.div>
 
-              {/* Download PDF */}
+              {/* Download PDF Card (Matches ICC Download Card) */}
               <motion.div {...fadeInUp}>
                 <a
-                  href="/documents/Student%20Grievance%20Redressal%20Committee%202026-27.pdf"
+                  href={SGRC_PDF_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 bg-[#0F4C81] hover:bg-[#0a3a63] text-white font-bold px-5 py-4 rounded-xl shadow-md transition-all duration-300 group w-full"
@@ -426,35 +405,17 @@ export default function StudentGrievancePage() {
                 </a>
               </motion.div>
 
-              {/* UGC Note */}
-              <motion.div
-                {...fadeInUp}
-                className="bg-amber-50 border border-amber-200 rounded-2xl p-5"
-              >
-                <div className="flex items-start gap-3">
-                  <BookOpen className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-amber-800 font-bold text-sm mb-1">UGC Regulation Reference</h4>
-                    <p className="text-amber-700 text-xs leading-relaxed">
-                      Constituted under{" "}
-                      <strong>UGC (Grievance Redressal of Students) Regulations, 2018</strong> to ensure
-                      fair, transparent and timely resolution of student grievances.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
             </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── 1. GOOGLE COMPLAINT FORM SECTION ─────────────────────────────────── */}
+      {/* ── ONLINE COMPLAINT FORM SECTION (Connected to Website Footer) ──────── */}
       <section
         id="student-complaint-form"
         className="scroll-mt-24 py-16 bg-white border-t border-gray-200/70 relative"
       >
-        {/* Secondary anchor for backwards compatibility */}
         <span id="complaint-form" className="scroll-mt-24 sr-only" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -476,7 +437,7 @@ export default function StudentGrievancePage() {
                 </p>
               </div>
 
-              {/* Alternative Button */}
+              {/* Open Form Button */}
               <div className="shrink-0">
                 <a
                   href={GOOGLE_FORM_PUBLIC_URL}
@@ -551,7 +512,7 @@ export default function StudentGrievancePage() {
               </div>
             </div>
 
-            {/* Responsive Iframe Frame (Clean White Background) */}
+            {/* Responsive Iframe Frame */}
             <div className="relative w-full bg-white flex flex-col items-center justify-center min-h-[850px] sm:min-h-[950px] lg:min-h-[1050px]">
               {isLoading && (
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/95 backdrop-blur-sm p-6 text-center">
@@ -611,7 +572,7 @@ export default function StudentGrievancePage() {
         </div>
       </section>
 
-      {/* ── 2. OFFICIAL COMPLAINT FORM PDF SECTION ───────────────────────────── */}
+      {/* ── OFFICIAL COMPLAINT FORM PDF SECTION ──────────────────────────────── */}
       <section id="complaint-pdf" className="py-16 bg-[#F8FAFC] border-t border-gray-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
@@ -635,7 +596,7 @@ export default function StudentGrievancePage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-[#0F4C81] hover:bg-[#0a3a63] text-white font-bold px-5 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm group"
@@ -645,7 +606,7 @@ export default function StudentGrievancePage() {
                   <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
                 </a>
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   download="Complaint Form.pdf"
                   className="inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#d97706] text-white font-bold px-5 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm group"
                 >
@@ -675,7 +636,7 @@ export default function StudentGrievancePage() {
 
               <div className="flex items-center gap-2">
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#0F4C81] hover:text-white bg-white hover:bg-[#0F4C81] border border-[#0F4C81]/30 transition-all"
@@ -684,7 +645,7 @@ export default function StudentGrievancePage() {
                   <span>View PDF</span>
                 </a>
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   download="Complaint Form.pdf"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#F59E0B] hover:bg-[#d97706] transition-colors shadow-sm"
                 >
@@ -697,12 +658,12 @@ export default function StudentGrievancePage() {
             {/* PDF Viewport */}
             <div className="relative w-full bg-gray-100 flex flex-col items-center justify-center min-h-[600px] sm:min-h-[750px] lg:min-h-[850px]">
               <object
-                data="/documents/Complaint%20Form.pdf"
+                data={COMPLAINT_FORM_PDF_URL}
                 type="application/pdf"
                 className="w-full min-h-[600px] sm:min-h-[750px] lg:min-h-[850px]"
               >
                 <iframe
-                  src="/documents/Complaint%20Form.pdf#toolbar=1"
+                  src={`${COMPLAINT_FORM_PDF_URL}#toolbar=1`}
                   title="Official SVCP Complaint Form PDF"
                   className="w-full min-h-[600px] sm:min-h-[750px] lg:min-h-[850px] border-0"
                 >
@@ -716,7 +677,7 @@ export default function StudentGrievancePage() {
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3">
                       <a
-                        href="/documents/Complaint%20Form.pdf"
+                        href={COMPLAINT_FORM_PDF_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 bg-[#0F4C81] text-white font-bold px-5 py-2.5 rounded-xl text-xs"
@@ -725,7 +686,7 @@ export default function StudentGrievancePage() {
                         <span>View Complaint Form PDF</span>
                       </a>
                       <a
-                        href="/documents/Complaint%20Form.pdf"
+                        href={COMPLAINT_FORM_PDF_URL}
                         download="Complaint Form.pdf"
                         className="inline-flex items-center gap-2 bg-[#F59E0B] text-white font-bold px-5 py-2.5 rounded-xl text-xs"
                       >
@@ -746,7 +707,7 @@ export default function StudentGrievancePage() {
               </span>
               <div className="flex items-center gap-3 font-medium">
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-[#0F4C81] hover:underline"
@@ -755,7 +716,7 @@ export default function StudentGrievancePage() {
                 </a>
                 <span>•</span>
                 <a
-                  href="/documents/Complaint%20Form.pdf"
+                  href={COMPLAINT_FORM_PDF_URL}
                   download="Complaint Form.pdf"
                   className="font-bold text-[#F59E0B] hover:underline"
                 >
@@ -764,52 +725,10 @@ export default function StudentGrievancePage() {
               </div>
             </div>
           </motion.div>
-
-          {/* Submission Guidelines Cards */}
-          <motion.div
-            {...fadeInUp}
-            className="grid sm:grid-cols-3 gap-4"
-          >
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-lg bg-[#0F4C81]/10 text-[#0F4C81] font-black text-sm flex items-center justify-center shrink-0">
-                1
-              </div>
-              <div>
-                <h4 className="font-bold text-gray-900 text-sm">Download & Print</h4>
-                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                  Download the official Complaint Form PDF and print a clear physical copy.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-lg bg-[#F59E0B]/10 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">
-                2
-              </div>
-              <div>
-                <h4 className="font-bold text-gray-900 text-sm">Fill in Details</h4>
-                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                  Provide your name, roll number, course, contact info, and clear grievance details.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-black text-sm flex items-center justify-center shrink-0">
-                3
-              </div>
-              <div>
-                <h4 className="font-bold text-gray-900 text-sm">Submit to Committee</h4>
-                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                  Submit to the SGRC Chairperson (Mr. Sarabjeet Singh) or drop in the Grievance Box.
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
-      {/* ── BOTTOM CTA ──────────────────────────────────────────────────────── */}
+      {/* ── BOTTOM CTA (Matches Committee Pages) ────────────────────────────── */}
       <section className="pb-16 pt-8 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -821,24 +740,23 @@ export default function StudentGrievancePage() {
 
             <div className="relative flex flex-col sm:flex-row items-center gap-8 text-center sm:text-left">
               <div className="w-14 h-14 rounded-2xl bg-[#F59E0B]/20 border border-[#F59E0B]/30 flex items-center justify-center shrink-0">
-                <MessageSquare className="w-7 h-7 text-[#F59E0B]" />
+                <Users className="w-7 h-7 text-[#F59E0B]" />
               </div>
               <div className="flex-1">
-                <h3 className="text-white font-black text-xl">Have a Grievance?</h3>
-                <p className="text-white/60 text-sm mt-1.5 max-w-xl">
-                  The SGRC is committed to addressing all student concerns fairly and promptly.
-                  Submit your grievance in writing to the Chairperson, use the online form above, or drop it at the institute's grievance box.
+                <h3 className="text-white font-black text-xl">Student Grievance Redressal Committee</h3>
+                <p className="text-white/70 text-sm mt-1.5 max-w-xl">
+                  SVCP is committed to maintaining a harmonious educational atmosphere. Students may view the official committee order or submit a complaint online.
                 </p>
               </div>
               <motion.a
-                href="/documents/Student%20Grievance%20Redressal%20Committee%202026-27.pdf"
+                href={SGRC_PDF_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 className="inline-flex items-center gap-2 bg-[#F59E0B] hover:bg-[#d97706] text-white font-bold px-7 py-4 rounded-xl shadow-lg transition-all duration-300 text-sm shrink-0 group"
               >
                 <FileText className="w-5 h-5" />
-                View SGRC PDF
+                View Official SGRC PDF
                 <ExternalLink className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
               </motion.a>
             </div>
