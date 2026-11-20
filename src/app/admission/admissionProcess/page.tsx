@@ -63,19 +63,19 @@ const AdmissionProcessPage = () => {
   ];
 
   const procedureSteps = [
-    "Visit sviet.ac.in and complete the online application form for admission.",
+    "Visit svcp.org.in  and complete the online application form for admission.",
     "Upon submission, you will receive a confirmation email containing your unique Application ID.",
-    "Prepare for and appear in the SVIET-EEE (Entrance Exam Eligibility Test-cum-Scholarship Exam)",
-    "Check the SVIET website or your email for the announcement of SVIET-EEE results and your name on the merit list",
+    "Prepare for and appear in the SVCP-EEE (Entrance Exam Eligibility Test-cum-Scholarship Exam)",
+    "Check the SVCP website or your email for the announcement of SVCP-EEE results and your name on the merit list",
     "Shortlisted candidates will undergo an English language proficiency test.",
     "Participate in group discussions or personal interviews to assess interpersonal skills and subject knowledge.",
     "Depending on the course, additional tests may be conducted to assess specific skills.",
     "Carry all original mark sheets and essential credentials for verification",
-    "Upon successful completion of tests and interviews, receive a provisional offer letter from SVIET.",
+    "Upon successful completion of tests and interviews, receive a provisional offer letter from SVCP.",
     "Complete the fee payment as per instructions in the offer letter.",
     "Receive the final offer letter along with a unique Student PRN.",
     "Submit all original documents as per the requirements mentioned in the offer letter.",
-    "Welcome to SVIET! to begin your academic journey.",
+    "Welcome to SVCP! to begin your academic journey.",
   ];
 
   const programs = [
@@ -172,7 +172,7 @@ const AdmissionProcessPage = () => {
         </div>
       </section>
 
-      {/* ── SECTION 2: SVGOI EXPERIENCE (STATS) ─────────────────────── */}
+      {/* ── SECTION 2: SVCP EXPERIENCE (STATS) ─────────────────────── */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -180,7 +180,7 @@ const AdmissionProcessPage = () => {
               <h2 className="text-3xl md:text-4xl font-bold text-[#0F4C81]">SVGOI Experience</h2>
               <div className="w-20 h-1.5 bg-[#F59E0B] rounded-full" />
               <p className="text-gray-600 leading-relaxed text-justify">
-                Experience a world of opportunities at SVGOI, where we boast a vibrant campus spanning over 25 acres and house a diverse faculty of over 250 professionals. With a global alumni network exceeding 25,000 and over 1,000 international students, we&apos;ve garnered recognition through 25+ national and international awards.
+                 Build your future in pharmaceutical sciences at Swami Vivekanand College of Pharmacy, where quality education meets practical learning and research. Established in 2005, SVCP is approved by the Pharmacy Council of India and affiliated with I.K. Gujral Punjab Technical University. With specialized pharmacy programmes, modern laboratories, research opportunities, and industry-oriented training, we prepare students for successful careers in healthcare and the pharmaceutical industry.
               </p>
               <button className="bg-[#F59E0B] hover:bg-[#d97706] text-white px-8 py-3 rounded-lg font-bold shadow-md hover:shadow-xl transition-all duration-300 flex items-center group">
                 Apply Now <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -329,9 +329,9 @@ const AdmissionProcessPage = () => {
       <section className="py-20 bg-[#0F4C81] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">Unlocking Opportunities at SVGOI</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">Unlocking Opportunities at SVCP</h2>
             <p className="text-lg text-blue-100 leading-relaxed">
-              SVGOI opens doors to growth, innovation, and career success through hands-on experience and industry partnerships.
+              SVCP opens doors to growth, innovation, and career success through hands-on experience and industry partnerships.
             </p>
             <div className="w-24 h-1.5 bg-[#F59E0B] rounded-full mx-auto mt-6" />
           </motion.div>
@@ -369,10 +369,10 @@ const AdmissionProcessPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] mb-6">
-              Chart Your Path To Success To <span className="text-[#F59E0B]">SVIET</span>
+              Chart Your Path To Success To <span className="text-[#F59E0B]">SVCP</span>
             </h2>
             <p className="text-gray-600 leading-relaxed mb-8">
-              At SVIET, we believe in empowering students to transform aspirations into achievements. With a commitment to academic excellence, cutting-edge infrastructure, and a nurturing environment, we provide the perfect launchpad for your ambitions.
+              At SVCP, we believe in empowering students to transform aspirations into achievements. With a commitment to academic excellence, cutting-edge infrastructure, and a nurturing environment, we provide the perfect launchpad for your ambitions.
             </p>
             <button className="bg-[#F59E0B] hover:bg-[#d97706] text-white px-8 py-3 rounded-lg font-bold shadow-md hover:shadow-xl transition-all duration-300">
               Apply Now
@@ -411,7 +411,7 @@ const AdmissionProcessPage = () => {
         </div>
       </section>
 
-      {/* ── SECTION 7: WHY CHOOSE SVGOI ────────────────────────────── */}
+      {/* ── SECTION 7: WHY CHOOSE SVCP ────────────────────────────── */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -426,7 +426,7 @@ const AdmissionProcessPage = () => {
               <div className="relative rounded-2xl shadow-xl w-full h-[400px] overflow-hidden z-10">
                 <Image
                   src="https://media.getmyuni.com/azure/college-images-test/swami-vivekanand-institute-of-engineering-technology-sviet-patiala/student-life-e301dcc46c59ed90d23789fe67006d11.jpg"
-                  alt="Why choose SVGOI"
+                  alt="Why choose SVCP"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -441,11 +441,12 @@ const AdmissionProcessPage = () => {
               className="space-y-6"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81]">
-                Why choose <span className="text-[#F59E0B]">SVGOI</span>
+                Why choose <span className="text-[#F59E0B]">SVCP</span>
               </h2>
               <div className="w-20 h-1.5 bg-[#F59E0B] rounded-full" />
               <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                At SVGOI, we don&apos;t just educate—we <span className="text-[#F59E0B] font-bold">inspire, nurture, and empower</span>. With a focus on holistic development, industry-aligned curricula, and state-of-the-art facilities, we create an environment where students can unlock their true potential.
+                At SVCP
+                , we don&apos;t just educate—we <span className="text-[#F59E0B] font-bold">inspire, nurture, and empower</span>. With a focus on holistic development, industry-aligned curricula, and state-of-the-art facilities, we create an environment where students can unlock their true potential.
               </p>
               <button className="bg-[#0F4C81] hover:bg-[#0c3c66] text-white px-8 py-3 rounded-lg font-bold shadow-md hover:shadow-xl transition-all duration-300">
                 Learn More
@@ -499,7 +500,7 @@ const AdmissionProcessPage = () => {
       <section className="py-20 bg-[#0F4C81] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">SVGOI Scholarships</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4"> SVCP Scholarships</h2>
             <p className="text-xl text-[#F59E0B] font-semibold">Essential Financial Support Securing Your Academic Future</p>
             <div className="w-24 h-1.5 bg-[#F59E0B] rounded-full mx-auto mt-6" />
           </motion.div>
