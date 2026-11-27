@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
@@ -96,27 +96,27 @@ const PlacementTrainingPage = () => {
     {
       title: "Kinvan Private Limited – Himachal Pradesh",
       desc: "Hands-on industry exposure in action! B.Pharmacy students and faculty members from Swami Vivekanand College of Pharmacy, Banur, visited Kinvan Private Limited, Nalagarh (Himachal Pradesh), an API and Biotechnology manufacturing unit, to gain practical insights into pharmaceutical production, quality control, biotechnology processes, and industrial practices.",
-      image: "/industrial visits/kinvan.png"
+      image: "/activity-images/industrical visit/Incubation -Units visit/detail/hero.jpeg"
     },
     {
       title: "Patanjali Food & Herbal Park, Haridwar",
       desc: "Hands-on industry learning in action! B.Pharmacy 4th and 6th Semester students from Swami Vivekanand College of Pharmacy, Banur, visited Patanjali Food & Herbal Park, Haridwar, to gain practical exposure to herbal product manufacturing, food processing, quality assurance, and Good Manufacturing Practices (GMP).",
-      image: "/industrial visits/patanjali.png"
+      image: "/activity-images/industrical visit/Incubation -Units visit/listing/cover.jpeg"
     },
     {
       title: "Nanoscience & Nanotech centre,  Panjab University, Chandigarh",
       desc: "Innovation and entrepreneurship in action! B.Pharmacy 3rd Semester students and faculty members from Swami Vivekanand College of Pharmacy, Banur, visited the Incubation Unit (RUSA 2.0, Bio-NEST & E-YUVA), Centre for Nanoscience & Nanotechnology, Panjab University, Chandigarh, gaining valuable exposure to startup development, nanotechnology, biotechnology, research innovation, and entrepreneurial opportunities in the pharmaceutical sector.",
-      image: "/industrial visits/punjab_university.png"
+      image: "/activity-images/industrical visit/Visit to Preincubation Units/detail/hero.jpeg"
     },
     {
       title: "Macleods Pharmaceuticals Ltd., Baddi, Himachal Pradesh",
       desc: "Industry exposure in action! B.Pharmacy 3rd Year students and faculty members from Swami Vivekanand College of Pharmacy, Banur, visited Macleods Pharmaceuticals Ltd., Baddi, gaining practical insights into pharmaceutical manufacturing, quality control, GMP practices, research and development, and career opportunities in the pharmaceutical industry.",
-      image: "/industrial visits/macleos pharmaceuticals.png"
+      image: "/activity-images/industrical visit/Visit to Preincubation Units/listing/cover.jpeg"
     },
     {
       title: "Shervotech Pharmaceuticals, Baddi",
       desc: "Learning beyond the classroom! B.Pharmacy 1st Semester students from Swami Vivekanand College of Pharmacy, Banur, visited Shervotech Pharmaceuticals Pvt. Ltd., Baddi, gaining practical exposure to pharmaceutical manufacturing processes, quality assurance systems, GMP practices, and industrial operations.",
-      image: "/industrial visits/Shervotech Pharmaceuticals.png"
+      image: "/activity-images/industrical visit/_category/cover.jpeg"
     }
   ];
 
@@ -169,7 +169,7 @@ const PlacementTrainingPage = () => {
                   Structured, practice-oriented programs focused on real-world application and continuous improvement.
                 </p>
                 <p className="text-lg text-gray-500 leading-relaxed text-justify">
-                  At SVGOI, we believe that placement preparation should be a holistic and progressive journey. We introduce corporate readiness modules at every phase of a student's graduation path. By coupling standard academic lessons with experiential mock sessions, industry-expert lectures, and strict performance tracking, we groom candidates who stand out in competitive screening procedures.
+                  At SVCP, we believe that placement preparation should be a holistic and progressive journey. We introduce corporate readiness modules at every phase of a student's graduation path. By coupling standard academic lessons with experiential mock sessions, industry-expert lectures, and strict performance tracking, we groom candidates who stand out in competitive screening procedures.
                 </p>
               </div>
             </motion.div>

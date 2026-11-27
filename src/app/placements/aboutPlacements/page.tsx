@@ -267,25 +267,14 @@ export default function AboutPlacementsPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0F4C81] mb-4">
-              Placement <span className="text-[#F59E0B]">Success Stories</span>
-            </h2>
-            <p className="text-gray-500 text-lg">
-              Hear directly from our brilliant achievers who secured premium placements in top corporations.
-            </p>
-            <div className="w-24 h-1 bg-[#F59E0B] rounded-full mx-auto mt-4" />
+             
+             
+             
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             {[
-              { 
-                url: "https://www.youtube.com/embed/0Uj5juV2Ik0?si=pSPedn0L9dYzzbfN", 
-                title: "Placement Success Story 1" 
-              },
-              { 
-                url: "https://www.youtube.com/embed/9Nb9t09ea0w?si=Gc8nTGKpHigYmEPx", 
-                title: "Placement Success Story 2" 
-              }
+               
             ].map((video, idx) => (
               <motion.div
                 key={idx}
