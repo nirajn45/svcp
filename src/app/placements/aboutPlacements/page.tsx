@@ -274,7 +274,14 @@ export default function AboutPlacementsPage() {
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             {[
-               
+              {
+                url: "https://www.youtube.com/embed/0Uj5juV2Ik0?si=pSPedn0L9dYzzbfN",
+                title: "Placement Success Story 1"
+              },
+              {
+                url: "https://www.youtube.com/embed/9Nb9t09ea0w?si=Gc8nTGKpHigYmEPx",
+                title: "Placement Success Story 2"
+              }
             ].map((video, idx) => (
               <motion.div
                 key={idx}

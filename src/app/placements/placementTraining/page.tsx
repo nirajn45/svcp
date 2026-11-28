@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
@@ -522,7 +522,7 @@ const PlacementTrainingPage = () => {
             </span>
             <h2 className="text-4xl sm:text-6xl font-black tracking-tight leading-tight">
               Build Your Professional Future <br className="hidden sm:inline" />
-              with <span className="text-[#F59E0B]">SVGOI</span>
+              with <span className="text-[#F59E0B]">SVCP</span>
             </h2>
             <p className="text-gray-200 text-lg sm:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
               Equip yourself with the tools, exposure, and mock feedback needed to stand out during our campus recruitment cycles.
