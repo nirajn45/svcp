@@ -16,8 +16,7 @@ import {
   Briefcase, 
   Users, 
   Target, 
-  CheckCircle2, 
-  Play
+  CheckCircle2
 } from "lucide-react";
 
 // Import Swiper styles
@@ -125,25 +124,25 @@ const testimonials = [
   {
     quote: "“Great learning experience and the college provided me with the opportunities needed. Truly outstanding and really really thankful for the support”",
     name: "Rohit Verma",
-    role: "SDE",
+    role: "Alembic Pharmaceuticals",
     avatar: "/placement achievements/Rohit verma.jpeg"
   },
   {
     quote: "“It have broadened my horizons and helped me advance my career. The college and management is incredibly supportive towards their students and also providing great learning experience for all”",
     name: "Rahul",
-    role: "System Engineer",
+    role: "Alembic Pharmaceuticals",
     avatar: "/placement achievements/Rahul.jpeg"
   },
   {
     quote: "“The program provided me with the skills and knowledge needed to excel in the field of Medicine. Highly recommended!”",
     name: "Mohit Bawa",
-    role: "Software Engineer",
+    role: "Alembic Pharmaceuticals",
     avatar: "/placement achievements/mohit bawa.jpeg"
   },
   {
     quote: "“The instructors are top-notch and the curriculum is well-structured. I feel well-prepared for my career in Pharmacy.”",
     name: "Jyoti Kumari",
-    role: "Software Developer",
+    role: "Brandz",
     avatar: "/placement achievements/Jyoti kumari.jpeg"
   }
 ];
@@ -256,48 +255,6 @@ export default function AboutPlacementsPage() {
                 </div>
               </div>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 3: PLACEMENT VIDEOS ────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50 relative overflow-hidden">
-        {/* Decorative Grid Background Pattern */}
-        <div className="absolute inset-0 opacity-30 pointer-events-none bg-[radial-gradient(#0F4C81_1px,transparent_1px)] [background-size:24px_24px]" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
-             
-             
-             
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {[
-              {
-                url: "https://www.youtube.com/embed/0Uj5juV2Ik0?si=pSPedn0L9dYzzbfN",
-                title: "Placement Success Story 1"
-              },
-              {
-                url: "https://www.youtube.com/embed/9Nb9t09ea0w?si=Gc8nTGKpHigYmEPx",
-                title: "Placement Success Story 2"
-              }
-            ].map((video, idx) => (
-              <motion.div
-                key={idx}
-                {...fadeInUp}
-                transition={{ delay: idx * 0.15 }}
-                className="relative rounded-2xl overflow-hidden shadow-2xl bg-black border border-gray-200/50 hover:scale-[1.02] transition-transform duration-300 aspect-video group"
-              >
-                <iframe
-                  src={video.url}
-                  title={video.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full border-0"
-                />
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
