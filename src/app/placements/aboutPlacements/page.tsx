@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -14,9 +14,7 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Briefcase, 
-  Users, 
-  Target, 
-  CheckCircle2
+  Users
 } from "lucide-react";
 
 // Import Swiper styles
@@ -691,4 +689,4 @@ export default function AboutPlacementsPage() {
 
     </div>
   );
-}pm
+}
