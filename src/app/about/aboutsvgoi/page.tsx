@@ -27,25 +27,25 @@ const Page = () => {
               <div className="space-y-6">
                 <p className="text-gray-700 leading-relaxed text-lg text-justify">
                   SVGOI houses multiple colleges and departments offering{" "}
-                  <span className="font-bold text-gray-900">
+                  <span >
                     Engineering, Pharmacy, Management, Computer Applications,
                     Education, Law, Paramedical Sciences, Hotel Management and
                     Polytechnic programs.
                   </span>{" "}
                   The institutes are affiliated with{" "}
-                  <span className="font-bold text-gray-900">
+                  <span  >
                     IKGPTU Jalandhar, MRSPTU Bathinda, PSBTE&IT and Punjabi
                     University Patiala,
                   </span>{" "}
                   and approved by{" "}
-                  <span className="font-bold text-gray-900">
+                  <span  >
                     AICTE, PCI, and other statutory bodies.
                   </span>
                 </p>
 
                 <p className="text-gray-700 leading-relaxed text-lg text-justify">
                   The group emphasizes{" "}
-                  <span className="font-bold text-gray-900">
+                  <span >
                     academic excellence, industry-oriented training, research &
                     innovation, and co-curricular development.
                   </span>{" "}

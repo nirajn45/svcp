@@ -15,7 +15,7 @@ const Page = () => {
       ref: "Ref: IKGPTU/DA/1953 (Dated 22/06/2026)",
     },
     {
-      title: "Academic Calendar for Session 2025-2026",
+      title: "Academic Calendar for Session 2025-2026 (IKGPTU)",
       link: "https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrhTvMy9BpKlkFuAROSjc63sigMztyCVdIZ9nE7",
       highlight: false,
       ref: "Archive Session",
@@ -23,23 +23,24 @@ const Page = () => {
   ];
 
   const oddSemesterSchedule = [
-    { event: "Commencement of Session / Classes", dates: "15th July, 2026", note: "Academic kickoff for all semesters" },
-    { event: "First Mid Semester Examination (MSE-I)", dates: "15/09/2026 to 19/09/2026", note: "Syllabus coverage Assessment I" },
-    { event: "Second Mid Semester Examination (MSE-II)", dates: "10/11/2026 to 14/11/2026", note: "Syllabus coverage Assessment II" },
-    { event: "End of Teaching", dates: "20th November, 2026", note: "Completion of 100 mandatory working days" },
-    { event: "Preparatory Holidays & Practical Exams", dates: "23/11/2026 to 28/11/2026", note: "Internal/External practical evaluations" },
-    { event: "End Semester Theory Examinations", dates: "01/12/2026 to 31/12/2026", note: "University examinations" },
-    { event: "Winter Vacation", dates: "01/01/2027 to 15/01/2027", note: "Institutional winter recess" },
+    { event: "Commencement of Session / Classes", dates: "21th July 2026", note: "Academic kickoff for all semesters" },
+    { event: "Orientation Program for 2026 Batch", dates: "1st Aug 2026 to 30th Aug 2026", note : "Orientation Program"},
+    { event: "Commencement of Session for Batch 2026-27", dates : "1st Aug 2026" , note : "Commencement of classes "},
+    { event: "First Mid Semester Examination (MSE-I)", dates: "14th Sep 2026 to 18th Sep 2026", note: "Syllabus coverage Assessment I" },
+    { event: "Second Mid Semester Examination (MSE-II)", dates: " 19th Oct 2026 to 23rd Oct 2026", note: "Syllabus coverage Assessment II" },
+    { event: "Preparatory Holidays / Optional Third Mid Semester Examination" ,dates: "2nd Nov 2026 to 6th Nov 2026" , note : "Optical Third Mid Semester Examination"},
+    { event: "End Semester Examination for All Batches (Except 2026-27) " , dates: " 10th Nov 2026 Onwards " , note : " End Semester Examination "},
+    { event: "End Semester Examination for Batch2026-27" , dates : "20th Nov 2026 onwards" , note: "End Semester Examination for Batch 2026-27"},
+    { event: "Winter Vacation", dates: "24th Dec 2026 to 3rd Jan 2027 ", note: "Institutional winter recess" },
   ];
 
   const evenSemesterSchedule = [
-    { event: "Commencement of Session / Classes", dates: "18th January, 2027", note: "Even semester academic kickoff" },
-    { event: "First Mid Semester Examination (MSE-I)", dates: "15/03/2027 to 20/03/2027", note: "Syllabus coverage Assessment I" },
-    { event: "Second Mid Semester Examination (MSE-II)", dates: "26/04/2027 to 30/04/2027", note: "Syllabus coverage Assessment II" },
-    { event: "End of Teaching", dates: "7th May, 2027", note: "Completion of 100 mandatory working days" },
-    { event: "Preparatory Holidays & Practical Exams", dates: "10/05/2027 to 15/05/2027", note: "Internal/External practical evaluations" },
-    { event: "End Semester Theory Examinations", dates: "18/05/2027 to 15/06/2027", note: "University examinations" },
-    { event: "Summer Vacation", dates: "16/06/2027 to 15/07/2027", note: "Institutional summer recess" },
+    { event: "Commencement of Session / Classes", dates: "4th January 2027", note: "Even semester academic kickoff" },
+    { event: "First Mid Semester Examination (MSE-I)", dates: "15th Feb 2027 to 19th February 2027", note: "Syllabus coverage Assessment I" },
+    { event: "Second Mid Semester Examination (MSE-II)", dates: " 22nd Mar 2027 to 26th Mar 2027", note: "Syllabus coverage Assessment II" },
+    { event: "Preparatory Holidays & Optional Third Mid Semester Examination", dates: "19th Apr 2027 to 23d Apr 2027", note: "Internal/External practical evaluations" },
+    { event: "End Semester Examination", dates: "26th Apr 2027 onwards", note: "University examinations" },
+    { event: "Summer Vacation", dates: " 1 Jun 2027 to 18th Jul 2027", note: "Institutional summer recess" },
   ];
 
   return (

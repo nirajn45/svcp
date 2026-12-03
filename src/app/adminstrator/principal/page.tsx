@@ -23,7 +23,7 @@ const Page = () => {
               <div className="w-16 h-1 bg-[#F59E0B] rounded-full"></div>
               <div>
                 <h2 className="text-xl font-bold text-[#F59E0B]">
-                  Dr. Manish Goswami
+                  Dr. Amit Goyal
                 </h2>
                 <p className="text-gray-500">Principal, SVCP</p>
               </div>
@@ -50,8 +50,8 @@ const Page = () => {
           >
             <div className="h-full relative w-full rounded-2xl overflow-hidden shadow-xl border border-gray-200 hover:scale-[1.02] transition-transform duration-500">
               <Image
-                src="https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrhx7s1aJTqPzmp1ofYAyVMtEcFNh9bBkJs2Z6j"
-                alt="Dr. Manish Goswami"
+                src="/AmitGoyal-image/amitgoyal.jpg.jpeg"
+                alt="Dr. Amit Goyal , Principal of SVCP "
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
