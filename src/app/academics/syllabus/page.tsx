@@ -7,8 +7,8 @@ import { motion } from "framer-motion";
 const Page = () => {
   const syllabusData = [
     {
-      name: "B. Pharmacy (NEP-2020 Scheme 2026)",
-      link: "/documents/B.Pharm_Syllabus_2026_NEP2020.pdf",
+      name: "B. Pharmacy (2026 Onwards)",
+      link: "/documents/B.-Pharmacy-2026-Onward.pdf",
       description: "Latest PCI curriculum aligned with NEP 2020 featuring AI/ML in Pharmacy, Python & 193 Total Credits.",
       highlight: true,
       badge: "New NEP-2020",
@@ -116,7 +116,7 @@ const Page = () => {
 
             <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
               <a
-                href="/documents/B.Pharm_Syllabus_2026_NEP2020.pdf"
+                href="/documents/B.-Pharmacy-2026-Onward.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#d97706] text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-all duration-300 text-sm whitespace-nowrap active:scale-95"

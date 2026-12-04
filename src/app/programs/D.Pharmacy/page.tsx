@@ -129,14 +129,14 @@ const DPharmacyPage = () => {
         </div>
       </section>
 
-      {/* ── Section 2: Program Overview ───────────────────────────── */}
+      {/* ── Section 2: Programme Overview ───────────────────────────── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp} className="space-y-6">
               <div className="inline-block px-4 py-2 bg-[#F59E0B]/10 rounded-full">
                 <span className="text-[#F59E0B] font-bold text-sm uppercase tracking-widest">
-                  Program Overview
+                  Programme Overview
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] leading-tight">
@@ -154,7 +154,7 @@ const DPharmacyPage = () => {
                   Jurisprudence.
                 </p>
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The course provides the minimum essential qualification to get
+                  The programme provides the minimum essential qualification to get
                   registered as a Pharmacist in India & operate Retail/Wholesale &
                   Community Pharmacy and to get employed as Hospital Pharmacist.
                 </p>
