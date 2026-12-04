@@ -41,8 +41,8 @@ const MPharmacyPharmacologyPage = () => {
   };
 
   const quickInfo = [
-    { icon: Clock, label: "Program Duration", value: "2 Years (4 Semesters)" },
-    { icon: GraduationCap, label: "Program Name", value: "M.Pharmacy (Pharmacology)" },
+    { icon: Clock, label: "Programme Duration", value: "2 Years (4 Semesters)" },
+    { icon: GraduationCap, label: "Programme Name", value: "M.Pharmacy (Pharmacology)" },
     { icon: Target, label: "Mode of Admission", value: "Merit / Entrance" },
   ];
 
@@ -120,14 +120,14 @@ const MPharmacyPharmacologyPage = () => {
         </div>
       </section>
 
-      {/* ── Section 2: Program Overview & About the Course ─────────── */}
+      {/* ── Section 2: Programme Overview & About the Course ─────────── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp} className="space-y-6">
               <div className="inline-block px-4 py-2 bg-[#F59E0B]/10 rounded-full">
                 <span className="text-[#F59E0B] font-bold text-sm uppercase tracking-widest">
-                  Program Overview
+                  Programme Overview
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] leading-tight">
@@ -136,10 +136,10 @@ const MPharmacyPharmacologyPage = () => {
               <div className="w-20 h-1.5 bg-[#F59E0B] rounded-full" />
               <div className="space-y-6 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar">
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The M.Pharmacy in Pharmacology at Swami Vivekanand College of Pharmacy is a postgraduate program designed to provide advanced knowledge and research skills in drug action, toxicity, and therapeutic applications. The course focuses on modern pharmacological principles, experimental techniques, and clinical research, preparing students for careers in academia, research, and the pharmaceutical industry.
+                  The M.Pharmacy in Pharmacology at Swami Vivekanand College of Pharmacy is a postgraduate programme designed to provide advanced knowledge and research skills in drug action, toxicity, and therapeutic applications. The course focuses on modern pharmacological principles, experimental techniques, and clinical research, preparing students for careers in academia, research, and the pharmaceutical industry.
                 </p>
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The program offers in-depth training in Experimental Pharmacology, Clinical Pharmacology, Toxicology Studies, Pharmacological Screening Methods, Research Methodology and Biostatistics.
+                  The programme offers in-depth training in Experimental Pharmacology, Clinical Pharmacology, Toxicology Studies, Pharmacological Screening Methods, Research Methodology and Biostatistics.
                 </p>
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
                   Students gain hands-on experience through laboratory work, seminars, and a research dissertation in the final year.
@@ -245,7 +245,7 @@ const MPharmacyPharmacologyPage = () => {
               Eligibility Criteria <span className="text-[#F59E0B]">for Admission</span>
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed text-justify mb-6">
-              Candidates seeking admission to the M.Pharmacy (Pharmacology) program must fulfill the following criteria:
+              Candidates seeking admission to the M.Pharmacy (Pharmacology) programme must fulfill the following criteria:
             </p>
             <div className="space-y-4 border-l-4 border-[#F59E0B] pl-8 py-2">
               <div className="flex items-start">

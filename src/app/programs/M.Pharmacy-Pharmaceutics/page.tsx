@@ -44,8 +44,8 @@ const MPharmacyPharmaceuticsPage = () => {
   };
 
   const quickInfo = [
-    { icon: Clock, label: "Program Duration", value: "2 Years (4 Semesters)" },
-    { icon: GraduationCap, label: "Program Name", value: "M.Pharmacy (Pharmaceutics)" },
+    { icon: Clock, label: "Programme Duration", value: "2 Years (4 Semesters)" },
+    { icon: GraduationCap, label: "Programme Name", value: "M.Pharmacy (Pharmaceutics)" },
     { icon: Target, label: "Mode of Admission", value: "Merit / Entrance" },
   ];
 
@@ -124,14 +124,14 @@ const MPharmacyPharmaceuticsPage = () => {
         </div>
       </section>
 
-      {/* ── Section 2: Program Overview & About the Course ─────────── */}
+      {/* ── Section 2: Programme Overview & About the Course ─────────── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp} className="space-y-6">
               <div className="inline-block px-4 py-2 bg-[#F59E0B]/10 rounded-full">
                 <span className="text-[#F59E0B] font-bold text-sm uppercase tracking-widest">
-                  Program Overview
+                  Programme Overview
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] leading-tight">
@@ -140,10 +140,10 @@ const MPharmacyPharmaceuticsPage = () => {
               <div className="w-20 h-1.5 bg-[#F59E0B] rounded-full" />
               <div className="space-y-6 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar">
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The M.Pharmacy in Pharmaceutics at Swami Vivekanand College of Pharmacy is a postgraduate program focused on the design, development, and evaluation of pharmaceutical dosage forms. The course equips students with advanced knowledge in drug delivery systems, formulation development, and modern pharmaceutical technologies, preparing them for dynamic roles in the pharmaceutical and healthcare industries.
+                  The M.Pharmacy in Pharmaceutics at Swami Vivekanand College of Pharmacy is a postgraduate programme focused on the design, development, and evaluation of pharmaceutical dosage forms. The course equips students with advanced knowledge in drug delivery systems, formulation development, and modern pharmaceutical technologies, preparing them for dynamic roles in the pharmaceutical and healthcare industries.
                 </p>
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The program provides comprehensive training in Advanced Drug Delivery Systems, Pharmaceutical Formulation Development, Biopharmaceutics and Pharmacokinetics, Novel Drug Delivery Technologies, Industrial Pharmacy and Scale-Up Techniques, Quality Assurance and Validation.
+                  The programme provides comprehensive training in Advanced Drug Delivery Systems, Pharmaceutical Formulation Development, Biopharmaceutics and Pharmacokinetics, Novel Drug Delivery Technologies, Industrial Pharmacy and Scale-Up Techniques, Quality Assurance and Validation.
                 </p>
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
                   Students gain practical exposure through laboratory work, industrial training, seminars, and a research dissertation in the final year.
@@ -246,7 +246,7 @@ const MPharmacyPharmaceuticsPage = () => {
               Eligibility Criteria <span className="text-[#F59E0B]">for Admission</span>
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed text-justify mb-6">
-              Candidates seeking admission to the M.Pharmacy (Pharmaceutics) program must fulfill the following criteria:
+              Candidates seeking admission to the M.Pharmacy (Pharmaceutics) programme must fulfill the following criteria:
             </p>
             <div className="space-y-4 border-l-4 border-[#F59E0B] pl-8 py-2">
               <div className="flex items-start">
