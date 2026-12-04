@@ -48,7 +48,7 @@ const PharmDPage = () => {
 
   const quickInfo = [
     { icon: Clock, label: "Duration", value: "6 Years" },
-    { icon: GraduationCap, label: "Program Name", value: "Pharm.D" },
+    { icon: GraduationCap, label: "Programme Name", value: "Pharm.D" },
     { icon: Target, label: "Mode of Admission", value: "Merit / Entrance" },
   ];
 
@@ -140,19 +140,19 @@ const PharmDPage = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-lg md:text-2xl text-gray-200 font-medium leading-relaxed"
           >
-            A six year Doctorate Degree program offering research based understanding of pharmaceutical medicine.
+            A six year Doctorate Degree programme offering research based understanding of pharmaceutical medicine.
           </motion.p>
         </div>
       </section>
 
-      {/* ── Section 2: Program Overview ───────────────────────────── */}
+      {/* ── Section 2: Programme Overview ───────────────────────────── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp} className="space-y-6">
               <div className="inline-block px-4 py-2 bg-[#F59E0B]/10 rounded-full">
                 <span className="text-[#F59E0B] font-bold text-sm uppercase tracking-widest">
-                  Program Overview
+                  Programme Overview
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] leading-tight">
@@ -163,16 +163,16 @@ const PharmDPage = () => {
               
               <div className="space-y-4 max-h-[350px] overflow-y-auto scrollbar-thin pr-4 text-gray-700 leading-relaxed text-justify">
                 <p>
-                  The Doctor of Pharmacy program is a research oriented study of various significant areas of pharmacy which are designed to provide an in-depth and comprehensive understanding of these areas. The Faculty of Pharmacy offers a six year Doctorate Degree program in Pharmacy which seeks to impart within the students a specialised research based understanding of pharmaceutical medicine and explore other avenues in the field.
+                  The Doctor of Pharmacy programme is a research oriented study of various significant areas of pharmacy which are designed to provide an in-depth and comprehensive understanding of these areas. The Faculty of Pharmacy offers a six year Doctorate Degree programme in Pharmacy which seeks to impart within the students a specialised research based understanding of pharmaceutical medicine and explore other avenues in the field.
                 </p>
                 <p>
-                  The scope of this program includes the purpose of diagnosing the various causes of diseases and the manner and methods through which they can be treated. Beyond merely the treatment protocols and procedure, the field of pharmacy also explores various forms of practical research which can be utilised as a way of eradicating disease causing virus and curbing their spread for the welfare of humanity.
+                  The scope of this programme includes the purpose of diagnosing the various causes of diseases and the manner and methods through which they can be treated. Beyond merely the treatment protocols and procedure, the field of pharmacy also explores various forms of practical research which can be utilised as a way of eradicating disease causing virus and curbing their spread for the welfare of humanity.
                 </p>
                 <p>
-                  As a way of providing the highest form of practical training to the students, the Faculty of Pharmacy is equipped with state of the art facilities and laboratories for research and novel innovations. The program provides a comprehensive approach to the study of pharmacy which provides a platform for the students and faculties to innovate and patent novel treatment modalities.
+                  As a way of providing the highest form of practical training to the students, the Faculty of Pharmacy is equipped with state of the art facilities and laboratories for research and novel innovations. The programme provides a comprehensive approach to the study of pharmacy which provides a platform for the students and faculties to innovate and patent novel treatment modalities.
                 </p>
                 <p>
-                  The program goes on to develop and nurture the research skills and abilities of the students as a way of producing a reliable and credible knowledge base in the scope of pharmacy.
+                  The programme goes on to develop and nurture the research skills and abilities of the students as a way of producing a reliable and credible knowledge base in the scope of pharmacy.
                 </p>
               </div>
             </motion.div>
@@ -238,7 +238,7 @@ const PharmDPage = () => {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <motion.div {...fadeInUp} className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] mb-6">
-              Program&apos;s <span className="text-[#F59E0B]">Major Tracks</span>
+              Programme &apos;s <span className="text-[#F59E0B]">Major Tracks</span>
             </h2>
             <div className="w-24 h-1.5 bg-[#F59E0B] rounded-full mx-auto" />
           </motion.div>
@@ -323,7 +323,7 @@ const PharmDPage = () => {
             >
               <Building2 className="w-10 h-10 text-[#F59E0B] mx-auto mb-4" />
               <h4 className="text-xl font-bold leading-relaxed">
-                Affiliated To Swami Vivekanand College of Pharmacy affiliated from IKGPTU, Jalandhar
+                 Affiliated To IKGPTU, Jalandhar
               </h4>
             </motion.div>
             <motion.div
@@ -421,7 +421,7 @@ const PharmDPage = () => {
         </div>
       </section>
 
-      {/* ── Section 9: Program Highlights ────────────────────────── */}
+      {/* ── Section 9: Programme Highlights ────────────────────────── */}
       <section className="py-12 md:py-16 bg-gray-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <motion.div
