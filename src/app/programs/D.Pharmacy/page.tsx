@@ -280,7 +280,7 @@ const DPharmacyPage = () => {
       <section className="py-16 bg-[#0F4C81] text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
           <motion.h2 {...fadeInUp} className="text-3xl font-bold mb-12">
-             The Punjab State Board of Technical Education and Industrial Training PSBTE &IT, Chandigarh
+              Affiliation & Approvals
           </motion.h2>
           <motion.div
             variants={staggerContainer}
