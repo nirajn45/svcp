@@ -40,7 +40,7 @@ const BPharmacyPage = () => {
 
   const quickInfo = [
     { icon: Clock, label: "Duration", value: "4 Years" },
-    { icon: GraduationCap, label: "Program Name", value: "Bachelor of Pharmacy (B.Pharm)" },
+    { icon: GraduationCap, label: "programme Name", value: "Bachelor of Pharmacy (B.Pharm)" },
     { icon: Target, label: "Mode of Admission", value: "Merit / Entrance" },
   ];
 
@@ -134,7 +134,7 @@ const BPharmacyPage = () => {
             <motion.div {...fadeInUp} className="space-y-6">
               <div className="inline-block px-4 py-2 bg-[#F59E0B]/10 rounded-full">
                 <span className="text-[#F59E0B] font-bold text-sm uppercase tracking-widest">
-                  Program Overview
+                  Programme Overview
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl font-bold text-[#0F4C81] leading-tight">
@@ -145,11 +145,11 @@ const BPharmacyPage = () => {
               
               <div className="space-y-4 max-h-[350px] overflow-y-auto scrollbar-thin pr-4 text-gray-700 leading-relaxed text-justify">
                 <p>
-                  In SVGOI, SVCP is a pioneer institution in the field of Pharmaceutical Education and Research in Punjab since 2005. The Institute comprises of every element desired for the academic and professional excellence. Our mission is to build leaders through holistic, transformative, and innovative learning in the pharmaceutical sector. Bachelor of Pharmacy is a 4 Year Graduate program  in which students study the methods and process of formulating dosage forms and dispensing of medicines.
+                  In SVGOI, SVCP is a pioneer institution in the field of Pharmaceutical Education and Research in Punjab since 2005. The Institute comprises of every element desired for the academic and professional excellence. Our mission is to build leaders through holistic, transformative, and innovative learning in the pharmaceutical sector. Bachelor of Pharmacy is a 4 Year Graduate programme in which students study the methods and process of formulating dosage forms and dispensing of medicines.
                 </p>
-                <h4 className="font-bold text-[#0F4C81] text-lg mt-4 mb-2">Scope of Course</h4>
+                <h4 className="font-bold text-[#0F4C81] text-lg mt-4 mb-2">Scope of Programme</h4>
                 <p>
-                  After B. Pharmacy course, students are offered various employment opportunities in the government and public sector. They can open their own pharmacy stores by registering themselves under State Pharmacy Council. Students can find equal jobs in both public and private sectors such as Technical Pharmacy, Clinical Pharmacy, Medical Dispensing Store, Health Centers, and Food & Drug Administration among others.
+                  After B. Pharmacy Programme, students are offered various employment opportunities in the government and public sector. They can open their own pharmacy stores by registering themselves under State Pharmacy Council. Students can find equal jobs in both public and private sectors such as Technical Pharmacy, Clinical Pharmacy, Medical Dispensing Store, Health Centers, and Food & Drug Administration among others.
                 </p>
                 <p>
                   Practicing pharmacists will have the opportunity to review the case notes or prescriptions in their practice setting and able to identify and resolve the drug related problems. This will ensure the improved patient care and decreases the unnecessary health care expenditure.

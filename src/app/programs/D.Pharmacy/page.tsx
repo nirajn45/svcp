@@ -41,7 +41,7 @@ const DPharmacyPage = () => {
 
   const quickInfo = [
     { icon: Clock, label: "Duration", value: "2 Years" },
-    { icon: GraduationCap, label: "Program Name", value: "Diploma in Pharmacy" },
+    { icon: GraduationCap, label: "Programme Name", value: "Diploma in Pharmacy" },
     { icon: Target, label: "Mode of Admission", value: "Merit / Entrance" },
   ];
 
@@ -146,7 +146,7 @@ const DPharmacyPage = () => {
               <div className="w-20 h-1.5 bg-[#F59E0B] rounded-full" />
               <div className="space-y-6">
                 <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                  The 2-year Diploma in Pharmacy program under Swami Vivekanand
+                  The 2-year Diploma in Pharmacy Programme under Swami Vivekanand
                   College of Pharmacy is a comprehensive and compact qualification
                   for understanding the basics of Human Physiology, Disease,
                   Therapeutic Compounds & drugs in use, their pharmacology &
@@ -280,7 +280,7 @@ const DPharmacyPage = () => {
       <section className="py-16 bg-[#0F4C81] text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
           <motion.h2 {...fadeInUp} className="text-3xl font-bold mb-12">
-            Affiliation & Approvals
+             The Punjab State Board of Technical Education and Industrial Training PSBTE &IT, Chandigarh
           </motion.h2>
           <motion.div
             variants={staggerContainer}
@@ -294,7 +294,7 @@ const DPharmacyPage = () => {
               className="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 min-w-[280px]"
             >
               <Building2 className="w-10 h-10 text-[#F59E0B] mx-auto mb-4" />
-              <h4 className="text-xl font-bold">Affiliated To IKGPTU, Jalandhar</h4>
+              <h4 className="text-xl font-bold">The Punjab State Board of Technical Education and Industrial Training PSBTE &IT, Chandigarh</h4>
             </motion.div>
             <motion.div
               variants={fadeInUp}
