@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FileText, FileCheck, Download, Users, Lightbulb, Target, ShieldCheck, Calendar, BookOpen, ExternalLink } from "lucide-react";
 
@@ -71,6 +72,73 @@ const IQACPage = () => {
             facilitating a learner-centric environment at Swami Vivekanand College of Pharmacy (SVCP).
           </p>
         </motion.div>
+
+        {/* Empowering Education Through Quality Assurance & Coordinator Profile */}
+        <section className="mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-10 gap-8 items-start">
+            {/* Left Column – IQAC Information (70%) */}
+            <div className="md:col-span-7 lg:col-span-7 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#0F4C81]">
+                Empowering Education Through Quality Assurance
+              </h2>
+              <div className="w-16 h-1 bg-[#F59E0B] rounded-full mt-3 mb-6"></div>
+
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-base font-bold text-[#0F4C81] border-l-4 border-[#F59E0B] pl-3 mb-2">
+                    Quality Sustenance &amp; Enhancement
+                  </h3>
+                  <p className="text-gray-700 text-base leading-relaxed">
+                    The Internal Quality Assurance (IQAC) cell of Swami Vivekanand College of Pharmacy (SVCP) spearheads the quality initiatives across the college in terms of quality sustenance and quality enhancements. The IQAC is committed to promoting quality education that upholds social responsibility, ethical values and universal human values while ensuring their meaningful integration into institutional activities. It also aims at setting a framework, which will serve as a guide to channelize the College efforts to continuously provide quality education.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-base font-bold text-[#0F4C81] border-l-4 border-[#F59E0B] pl-3 mb-2">
+                    Quality Monitoring &amp; Development
+                  </h3>
+                  <p className="text-gray-700 text-base leading-relaxed">
+                    The IQAC undertakes regular quality review meetings, quality activities and deliberations with various statutory and standing committees to formulate college development strategies and facilitate informed decision making. The IQAC is responsible for ensuring that the quality assurance policies and procedures of the college are robust and effective in maintaining and monitoring the teaching, learning and research initiatives. It also organizes Induction Programs for newly recruited staff &amp; admitted students, Capacity Building Programs and Faculty Development Programs for teaching and non teaching faculty.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-base font-bold text-[#0F4C81] border-l-4 border-[#F59E0B] pl-3 mb-2">
+                    Commitment to Excellence
+                  </h3>
+                  <p className="text-gray-700 text-base leading-relaxed">
+                    The IQAC is a step towards excellence. The IQAC team of the college believes that this Cell will be a valued addition to the college resources and will play a key role in its future development.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column – IQAC Coordinator Profile (30%) */}
+            <div className="md:col-span-5 lg:col-span-3 bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+              <div className="h-1.5 bg-[#0F4C81]"></div>
+              <div className="p-6 text-center">
+                <div className="w-48 sm:w-52 md:w-full max-w-[240px] mx-auto aspect-square rounded-xl overflow-hidden border border-gray-100 bg-white shadow-sm mb-5">
+                  <Image
+                    src="/iqac-image/image.jpeg"
+                    alt="Dr. Meenakshi Rana - IQAC Coordinator"
+                    width={400}
+                    height={400}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <h3 className="text-xl font-bold text-[#0F4C81]">
+                  Dr. Meenakshi Rana
+                </h3>
+                <p className="text-sm text-gray-600 mt-1.5 leading-snug">
+                  Associate Professor (Pharmaceutical Chemistry)
+                </p>
+                <div className="mt-3 inline-block px-3.5 py-1 rounded-full bg-[#F59E0B]/10 border border-[#F59E0B]/30 text-xs font-semibold text-[#0F4C81]">
+                  Coordinator – IQAC
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Official Notification Strip */}
         <motion.div

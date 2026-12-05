@@ -6,6 +6,12 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+interface NavItem {
+  name: string;
+  href: string;
+  subItems?: NavItem[];
+}
+
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState<number | null>(null);
@@ -29,7 +35,7 @@ export default function Navigation() {
     };
   }, []);
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { name: "Home", href: "/" },
     {
       name: "About Us",
@@ -222,10 +228,95 @@ export default function Navigation() {
         { name: "Faculty Feedback", href: "/feedback/faculty" },
       ]
     },
-    
-   
-    
-  ];
+    {
+      name : "Careers & Opportunities" ,
+      href : "/careers"
+    }
+
+
+   ];
+
+  const utilityItemNames = new Set(["NIRF", "Gallery", "Contact", "Feedback"]);
+  const utilityNavItems = navItems.filter((item) => utilityItemNames.has(item.name));
+  const mainNavItems = navItems.filter((item) => !utilityItemNames.has(item.name));
+
+  const isExternalOrPdf = (href: string) =>
+    href.startsWith("http") || href.includes(".pdf");
+
+  const renderNavLink = (
+    item: NavItem,
+    className: string,
+    onClick?: () => void
+  ) =>
+    isExternalOrPdf(item.href) ? (
+      <a
+        key={item.name}
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+        onClick={onClick}
+      >
+        {item.name}
+      </a>
+    ) : (
+      <Link
+        key={item.name}
+        href={item.href}
+        className={className}
+        onClick={onClick}
+      >
+        {item.name}
+      </Link>
+    );
+
+  const renderDesktopNavItem = (
+    item: NavItem,
+    {
+      dropdownAlign = "left",
+      paddingClass = "px-3 py-2",
+    }: { dropdownAlign?: "left" | "right"; paddingClass?: string } = {}
+  ) => {
+    const triggerClass = `text-white hover:text-yellow-400 hover:bg-white/10 ${paddingClass} text-sm font-medium transition-all duration-200 whitespace-nowrap rounded-md`;
+    const dropdownAlignClass = dropdownAlign === "right" ? "right-0" : "left-0";
+    const subItemClass =
+      "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap";
+
+    if (!item.subItems) {
+      return renderNavLink(item, triggerClass);
+    }
+
+    return (
+      <div key={item.name} className="relative group">
+        <button className={`flex items-center space-x-1 ${triggerClass}`}>
+          <span>{item.name}</span>
+          <ChevronDown className="h-3 w-3" />
+        </button>
+        {/* Dropdown */}
+        <div
+          className={`absolute ${dropdownAlignClass} mt-1 hidden group-hover:block bg-white shadow-xl rounded-md z-[9999] border border-gray-100 min-w-[200px]`}
+        >
+          {item.subItems.map((sub) =>
+            sub.subItems ? (
+              <div key={sub.name} className="relative group/nested">
+                <button className="w-full flex justify-between items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap">
+                  <span>{sub.name}</span>
+                  <ChevronDown className="h-3 w-3 -rotate-90" />
+                </button>
+                <div className="absolute right-full top-0 hidden group-hover/nested:block bg-white shadow-xl rounded-md z-[9999] border border-gray-100 min-w-[240px]">
+                  {sub.subItems.map((nestedSub) =>
+                    renderNavLink(nestedSub, subItemClass)
+                  )}
+                </div>
+              </div>
+            ) : (
+              renderNavLink(sub, subItemClass)
+            )
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <nav className="bg-white shadow-lg top-0 z-[9999] relative" ref={navRef}>
@@ -303,102 +394,37 @@ export default function Navigation() {
 
       {/* 🔹 Navigation Tabs */}
       <div className="bg-[#0F4C81] w-full">
+        {/* Desktop Utility Navigation (Top Row) */}
+        <div className="hidden xl:block border-b border-white/15">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="flex justify-end items-center h-9 space-x-1">
+              {utilityNavItems.map((item) =>
+                renderDesktopNavItem(item, {
+                  dropdownAlign: "right",
+                  paddingClass: "px-2.5 py-1",
+                })
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Main Navigation (Second Row) & Mobile Toggle */}
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="flex justify-center items-center h-14">
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center">
-              <div className="flex items-center justify-center space-x-1">
-                {navItems.map((item, index) =>
-                  item.subItems ? (
-                    <div key={item.name} className="relative group">
-                      <button className="flex items-center space-x-1 text-white hover:text-yellow-400 hover:bg-white/10 px-3 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap rounded-md">
-                        <span>{item.name}</span>
-                        <ChevronDown className="h-3 w-3" />
-                      </button>
-                      {/* Dropdown */}
-                      <div className="absolute left-0 mt-1 hidden group-hover:block bg-white shadow-xl rounded-md z-[9999] border border-gray-100 min-w-[200px]">
-                        {item.subItems.map((sub) => (
-                          sub.subItems ? (
-                            <div key={sub.name} className="relative group/nested">
-                              <button className="w-full flex justify-between items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap">
-                                <span>{sub.name}</span>
-                                <ChevronDown className="h-3 w-3 -rotate-90" />
-                              </button>
-                              <div className="absolute right-full top-0 hidden group-hover/nested:block bg-white shadow-xl rounded-md z-[9999] border border-gray-100 min-w-[240px]">
-                                {sub.subItems.map((nestedSub) => (
-                                  nestedSub.href.startsWith("http") || nestedSub.href.includes(".pdf") ? (
-                                    <a
-                                      key={nestedSub.name}
-                                      href={nestedSub.href}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap"
-                                    >
-                                      {nestedSub.name}
-                                    </a>
-                                  ) : (
-                                    <Link
-                                      key={nestedSub.name}
-                                      href={nestedSub.href}
-                                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap"
-                                    >
-                                      {nestedSub.name}
-                                    </Link>
-                                  )
-                                ))}
-                              </div>
-                            </div>
-                          ) : (
-                            sub.href.startsWith("http") || sub.href.includes(".pdf") ? (
-                              <a
-                                key={sub.name}
-                                href={sub.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap"
-                              >
-                                {sub.name}
-                              </a>
-                            ) : (
-                              <Link
-                                key={sub.name}
-                                href={sub.href}
-                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#0F4C81] whitespace-nowrap"
-                              >
-                                {sub.name}
-                              </Link>
-                            )
-                          )
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    item.href.startsWith("http") || item.href.includes(".pdf") ? (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-white hover:text-yellow-400 hover:bg-white/10 px-3 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap rounded-md"
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        className="text-white hover:text-yellow-400 hover:bg-white/10 px-3 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap rounded-md"
-                      >
-                        {item.name}
-                      </Link>
-                    )
-                  )
+            {/* Desktop Main Navigation */}
+            <div className="hidden xl:flex items-center">
+              <div className="flex items-center justify-center space-x-0.5 2xl:space-x-1">
+                {mainNavItems.map((item) =>
+                  renderDesktopNavItem(item, {
+                    dropdownAlign: "left",
+                    paddingClass: "px-2 2xl:px-3 py-2",
+                  })
                 )}
               </div>
             </div>
 
             {/* Mobile menu button */}
-            <div className="lg:hidden flex items-center">
+            <div className="xl:hidden flex items-center">
               <button
                 onClick={toggleMenu}
                 className="text-white hover:text-yellow-400 focus:outline-none p-2"
@@ -414,7 +440,7 @@ export default function Navigation() {
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <div className="lg:hidden absolute top-full right -0 right-0 bg-white shadow-lg border-t border-gray-200 max-h-[70vh] overflow-y-auto">
+            <div className="xl:hidden absolute top-full right-0 bg-white shadow-lg border-t border-gray-200 max-h-[70vh] overflow-y-auto">
               <div className="px-2 pt-2 pb-4 space-y-1 sm:px-3">
                 {navItems.map((item, index) =>
                   item.subItems ? (
