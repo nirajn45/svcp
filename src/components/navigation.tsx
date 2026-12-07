@@ -334,8 +334,8 @@ export default function Navigation() {
               <Image
                 src="https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrhdSiWj2HNcorLp7Ez8OqsCkgfTIJDU12B5yix"
                 alt="SVCP Logo"
-                width={200}
-                height={80}
+                width={451}
+                height={380}
                 className="h-14 md:h-20 w-auto object-contain hover:scale-105 transition-transform duration-300"
               />
             </motion.div>
@@ -376,15 +376,15 @@ export default function Navigation() {
               <Image
                 src="https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrh5wFBbeWeAb4xUsD2HtiI9zBhMYVnRZFPdLrQ"
                 alt="PCI Logo"
-                width={80}
-                height={64}
+                width={180}
+                height={178}
                 className="h-12 md:h-16 w-auto object-contain mix-blend-multiply hover:scale-105 transition-transform duration-300"
               />
               <Image
                 src="https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrhhqqNrz0vYTA0HQ4lC3zruVx5eGqtm7IhsDcX"
                 alt="IKGPTU Logo"
-                width={80}
-                height={64}
+                width={192}
+                height={192}
                 className="h-12 md:h-16 w-auto object-contain mix-blend-multiply hover:scale-105 transition-transform duration-300"
               />
             </motion.div>

@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth overflow-x-hidden">
       <body className="max-w-full">
         <Navigation />
         <main className="min-h-screen w-full">{children}</main>
