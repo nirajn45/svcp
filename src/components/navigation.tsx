@@ -185,7 +185,7 @@ export default function Navigation() {
       name: "Seminars / Workshops / Conferences/ FDPs",
       href: "/Activity/seminars",
     },
-    {
+   {
       name: "Alumni Activities",
       href: "",
       subItems: [
@@ -206,6 +206,11 @@ export default function Navigation() {
     },
   ],
 },
+ {
+      name : "E-Journal " ,
+      href : "https://editorialmanager.noobrogamer296.workers.dev/" ,
+
+    },
     {
       name: "NIRF",
       href: "",
@@ -232,6 +237,7 @@ export default function Navigation() {
       name : "Careers & Opportunities" ,
       href : "/careers"
     }
+
 
 
    ];

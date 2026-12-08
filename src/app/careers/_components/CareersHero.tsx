@@ -24,7 +24,7 @@ export default function CareersHero() {
           >
             <Link
               href="/"
-              className="hover:text-white transition-colors"
+              className="hover:text-white transition-colors" 
             >
               Home
             </Link>
