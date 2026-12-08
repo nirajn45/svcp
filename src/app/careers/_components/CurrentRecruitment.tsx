@@ -21,6 +21,9 @@ export default function CurrentRecruitment() {
           <h2 className="text-xl sm:text-2xl font-black text-gray-900">
             Current Openings
           </h2>
+          <p className="text-sm font-medium text-gray-500 mt-1">
+            December 2026
+          </p>
           <div className="w-14 h-1 bg-[#F59E0B] rounded-full mt-2" />
         </div>
       </div>
@@ -90,15 +93,6 @@ export default function CurrentRecruitment() {
               >
                 <Mail className="w-4 h-4 text-[#F59E0B]" />
                 <span>Apply for {CURRENT_VACANCY.position}</span>
-              </a>
-              <a
-                href={CURRENT_VACANCY.poster.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 bg-white hover:bg-gray-50 border-2 border-[#0F4C81] text-[#0F4C81] font-bold px-5 py-3.5 rounded-xl shadow-sm transition-colors duration-200 text-sm"
-              >
-                <span>View Full Poster</span>
-                <ExternalLink className="w-4 h-4 text-[#F59E0B]" />
               </a>
             </div>
           </div>
