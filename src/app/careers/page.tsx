@@ -1,36 +1,35 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import CareersHero from "./_components/CareersHero";
+import CurrentRecruitment from "./_components/CurrentRecruitment";
+import EligibilityRequirements from "./_components/EligibilityRequirements";
+import HowToApply from "./_components/HowToApply";
+import CareersContact from "./_components/CareersContact";
+
+export const metadata: Metadata = {
+  title: "Careers & Opportunities | Swami Vivekanand College of Pharmacy",
+  description:
+    "Explore faculty career opportunities at Swami Vivekanand College of Pharmacy (SVCP). Current openings for Assistant Professor in Pharmacognosy, Pharmaceutical Chemistry, Pharmacology, and Pharm.D.",
+};
 
 export default function CareersPage() {
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-5xl font-bold text-[#0F4C81] mb-4">
-            Careers &amp; Opportunities
-          </h1>
-          <div className="w-24 h-1.5 bg-[#F59E0B] rounded-full mb-6" />
-          <p className="text-gray-600 max-w-3xl text-lg leading-relaxed">
-            Swami Vivekanand College of Pharmacy (SVCP) welcomes qualified and
-            dedicated faculty and staff members to join our academic community.
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#F8FAFC] font-sans antialiased overflow-x-hidden">
+      {/* Section 1 (Breadcrumb & Page Heading) + Section 2 (Introduction Notice Strip) */}
+      <CareersHero />
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 max-w-3xl">
-          <h2 className="text-xl font-bold text-[#0F4C81] mb-3">
-            Current Openings &amp; Applications
-          </h2>
-          <p className="text-gray-700 leading-relaxed mb-6">
-            Detailed recruitment notifications and application guidelines will be
-            updated here shortly. Interested candidates may reach out to the
-            college administration for current faculty and staff opportunities.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-[#0F4C81] text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-[#0c3d68] transition-colors text-sm"
-          >
-            Contact Administration
-          </Link>
-        </div>
+      {/* Main Content Container matching Anti-Ragging page alignment & spacing */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
+        {/* Section 3: Current Openings + Official Hiring Poster */}
+        <CurrentRecruitment />
+
+        {/* Section 4: Eligibility Requirements */}
+        <EligibilityRequirements />
+
+        {/* Section 5: How to Apply */}
+        <HowToApply />
+
+        {/* Section 6: Recruitment Contact */}
+        <CareersContact />
       </div>
     </div>
   );
