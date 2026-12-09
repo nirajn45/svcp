@@ -2,6 +2,7 @@
 import "./globals.css"
 import Navigation from "../components/navigation"
 import Footer from "../components/footer"
+import SiteLayout from "../components/SiteLayout"
 import { Metadata } from "next"
 // import { Poppins } from "next/font/google"
 
@@ -29,9 +30,9 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth overflow-x-hidden">
       <body className="max-w-full">
-        <Navigation />
-        <main className="min-h-screen w-full">{children}</main>
-        <Footer />
+        <SiteLayout header={<Navigation />} footer={<Footer />}>
+          {children}
+        </SiteLayout>
       </body>
     </html>
   )

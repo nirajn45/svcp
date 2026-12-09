@@ -208,7 +208,7 @@ export default function Navigation() {
 },
  {
       name : "E-Journal " ,
-      href : "https://editorialmanager.noobrogamer296.workers.dev/" ,
+      href : "/E-Journal" ,
 
     },
     {
