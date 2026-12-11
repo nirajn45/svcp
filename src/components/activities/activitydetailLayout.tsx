@@ -21,6 +21,7 @@ import LocalActivityImage from './LocalActivityImage';
 import { getLocalActivityDetailHero, getCategoryDisplayLabel } from './localImageUtils';
 import { staggerContainer, cardVariant, fadeUp, fadeLeft } from './animation';
 import type { Activity } from '@/app/Activity/Data/types';
+import { formatActivityDate } from '@/app/Activity/Data/activitiesdata';
 
 interface ActivityDetailLayoutProps {
   activity: Activity;
@@ -37,12 +38,7 @@ export default function ActivityDetailLayout({
   backLabel,
   galleryImages,
 }: ActivityDetailLayoutProps) {
-  const formattedDate = new Date(activity.date).toLocaleDateString('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const formattedDate = formatActivityDate(activity.date, activity.endDate, 'long');
 
   const [shareUrl, setShareUrl] = useState<string>('');
 
@@ -72,22 +68,24 @@ export default function ActivityDetailLayout({
         {/* ── Main Content ────────────────────────────────────────── */}
         <div className="lg:col-span-2 space-y-10">
           {/* Hero Image */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-gray-100"
-          >
-            <LocalActivityImage
-              src={getLocalActivityDetailHero(activity.categorySlug, activity.slug)}
-              fallbackSrc={activity.image}
-              alt={activity.title}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover"
-            />
-          </motion.div>
+          {activity.hasImage !== false && (
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              className="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg border border-gray-100"
+            >
+              <LocalActivityImage
+                src={getLocalActivityDetailHero(activity.categorySlug, activity.slug)}
+                fallbackSrc={activity.image}
+                alt={activity.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover"
+              />
+            </motion.div>
+          )}
 
           {/* Title & Meta */}
           <motion.div variants={fadeLeft} initial="hidden" animate="visible">
@@ -115,10 +113,12 @@ export default function ActivityDetailLayout({
           </motion.div>
 
           {/* Description */}
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h2 className="border-l-4 border-[#F59E0B] pl-3 text-xl font-bold text-gray-900 mb-3">About This Activity</h2>
-            <p className="text-gray-600 leading-relaxed text-base whitespace-pre-line">{activity.description}</p>
-          </motion.div>
+          {activity.description.trim() !== '' && (
+            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+              <h2 className="border-l-4 border-[#F59E0B] pl-3 text-xl font-bold text-gray-900 mb-3">About This Activity</h2>
+              <p className="text-gray-600 leading-relaxed text-base whitespace-pre-line">{activity.description}</p>
+            </motion.div>
+          )}
 
           {/* Objectives */}
           {activity.objectives.length > 0 && (

@@ -8,11 +8,13 @@ export interface Activity {
   shortDescription: string;
   description: string;
   date: string;            // ISO format: YYYY-MM-DD
+  endDate?: string;        // Optional ISO end date for multi-day events
   year: number;
   location: string;
   category: string;        // Display name
   categorySlug: string;    // URL segment (matches folder name)
   image: string;           // Primary image URL
+  hasImage?: boolean;      // Set false when no event photographs exist yet
   gallery: string[];       // Additional image URLs
   objectives: string[];
   highlights: string[];

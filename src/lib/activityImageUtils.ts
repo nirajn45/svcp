@@ -40,6 +40,9 @@ export function normalizeCategoryFolder(categorySlug: string): string {
  */
 export const ACTIVITY_FOLDER_MAP: Record<string, string[]> = {
   // Cultural Activities (LOCKED)
+  'utsav-e-diya-diwali-celebration': ['Utsav-e-diya (Diwali Celebration)'],
+  'elevate-3-0': ['Elevate 3.0'],
+  'orientation-program-for-batch-2026': ['Orientation Program for Batch 2026'],
   'spontania-2026': ['Spontania 2026'],
   'inkspire-1-0': ['Inkspire 1.0'],
   'sportiva-faculty-sports-meet': [
@@ -103,6 +106,9 @@ export const ACTIVITY_FOLDER_MAP: Record<string, string[]> = {
  */
 export const KNOWN_ACTIVITY_COVER_MAP: Record<string, string> = {
   // Cultural Activities (LOCKED)
+  'utsav-e-diya-diwali-celebration': '/activity-images/cultural-activities/Utsav-e-diya (Diwali Celebration)/listing/cover.png',
+  'elevate-3-0': '/activity-images/cultural-activities/Elevate 3.0/listing/cover.jpg',
+  'orientation-program-for-batch-2026': '/activity-images/cultural-activities/Orientation Program for Batch 2026/listing/cover.jpg',
   'spontania-2026': '/activity-images/cultural-activities/Spontania 2026/listing/cover.jpg',
   'inkspire-1-0': '/activity-images/cultural-activities/Inkspire 1.0/listing/cover.jpg',
   'sportiva-faculty-sports-meet': '/activity-images/cultural-activities/sportiva-faculty-sports-meet/listing/cover.jpg',
@@ -201,6 +207,9 @@ export const KNOWN_ACTIVITY_COVER_MAP: Record<string, string> = {
  */
 export const KNOWN_ACTIVITY_HERO_MAP: Record<string, string> = {
   // Cultural Activities (LOCKED)
+  'utsav-e-diya-diwali-celebration': '/activity-images/cultural-activities/Utsav-e-diya (Diwali Celebration)/detail/hero.png',
+  'elevate-3-0': '/activity-images/cultural-activities/Elevate 3.0/detail/hero.jpg',
+  'orientation-program-for-batch-2026': '/activity-images/cultural-activities/Orientation Program for Batch 2026/detail/hero.jpg',
   'spontania-2026': '/activity-images/cultural-activities/Spontania 2026/detail/hero.jpg',
   'inkspire-1-0': '/activity-images/cultural-activities/Inkspire 1.0/detail/hero.jpg',
   'sportiva-faculty-sports-meet': '/activity-images/cultural-activities/sportiva-faculty-sports-meet/detail/hero.jpg',

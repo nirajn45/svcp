@@ -720,6 +720,63 @@ const culturalActivities: Activity[] = [
     ],
     tags: ['teej', 'festival', 'tradition', 'punjab', '2024'],
   },
+  // ── 22. Utsav-e-diya (Diwali Celebration) ─────────────────────────────────
+  {
+    id: 'ca-045',
+    slug: 'utsav-e-diya-diwali-celebration',
+    title: 'Utsav-e-diya (Diwali Celebration)',
+    shortDescription: '',
+    description: '',
+    date: '2026-11-05',
+    endDate: '2026-11-06',
+    year: 2026,
+    location: 'College Ground',
+    category: 'Cultural Activities',
+    categorySlug: 'culturalActivities',
+    image: localImg('cultural-activities/Utsav-e-diya (Diwali Celebration)/listing/cover.png'),
+    gallery: [],
+    objectives: [],
+    highlights: [],
+    tags: [],
+  },
+  // ── 23. Elevate 3.0 ───────────────────────────────────────────────────────
+  {
+    id: 'ca-044',
+    slug: 'elevate-3-0',
+    title: 'Elevate 3.0',
+    shortDescription: '',
+    description: '',
+    date: '2026-09-09',
+    endDate: '2026-09-10',
+    year: 2026,
+    location: 'Auditorium & College Ground',
+    category: 'Cultural Activities',
+    categorySlug: 'culturalActivities',
+    image: localImg('cultural-activities/Elevate 3.0/listing/cover.jpg'),
+    gallery: [],
+    objectives: [],
+    highlights: [],
+    tags: [],
+  },
+  // ── 24. Orientation Program for Batch 2026 ────────────────────────────────
+  {
+    id: 'ca-046',
+    slug: 'orientation-program-for-batch-2026',
+    title: 'Orientation Program for Batch 2026',
+    shortDescription: '',
+    description: '',
+    date: '2026-08-03',
+    endDate: '2026-08-07',
+    year: 2026,
+    location: 'Seminar Hall',
+    category: 'Cultural Activities',
+    categorySlug: 'culturalActivities',
+    image: localImg('cultural-activities/Orientation Program for Batch 2026/listing/cover.jpg'),
+    gallery: [],
+    objectives: [],
+    highlights: [],
+    tags: [],
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1771,6 +1828,78 @@ export function parseActivityDate(dateStr: string): number {
 
   const parsed = new Date(firstPart).getTime();
   return isNaN(parsed) ? 0 : parsed;
+}
+
+function parseIsoDateLocal(dateStr: string): Date {
+  const match = dateStr.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+  return new Date(dateStr);
+}
+
+const SHORT_MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+] as const;
+
+/**
+ * Formats an activity date (or start/end date range) in en-IN locale.
+ */
+export function formatActivityDate(
+  dateStr: string,
+  endDateStr?: string,
+  style: 'short' | 'long' = 'short'
+): string {
+  const start = parseIsoDateLocal(dateStr);
+  if (isNaN(start.getTime())) return dateStr;
+
+  if (!endDateStr) {
+    return style === 'short'
+      ? start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      : start.toLocaleDateString('en-IN', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+  }
+
+  const end = parseIsoDateLocal(endDateStr);
+  if (isNaN(end.getTime())) {
+    return formatActivityDate(dateStr, undefined, style);
+  }
+
+  if (style === 'short') {
+    const startPart = `${start.getDate()} ${SHORT_MONTHS[start.getMonth()]}`;
+    const endPart = `${end.getDate()} ${SHORT_MONTHS[end.getMonth()]}`;
+    if (start.getFullYear() === end.getFullYear()) {
+      return `${startPart} - ${endPart} ${end.getFullYear()}`;
+    }
+    return `${startPart} ${start.getFullYear()} - ${endPart} ${end.getFullYear()}`;
+  }
+
+  const sameMonthYear =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+  const startDay = start.toLocaleDateString('en-IN', { weekday: 'long' });
+  const endDay = end.toLocaleDateString('en-IN', { weekday: 'long' });
+  if (sameMonthYear) {
+    const monthYear = start.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    return `${startDay}–${endDay}, ${start.getDate()}–${end.getDate()} ${monthYear}`;
+  }
+  const sLong = start.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  const eLong = end.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  return `${sLong} – ${eLong}`;
 }
 
 /**

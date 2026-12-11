@@ -7,7 +7,7 @@ import { cardVariant } from './animation';
 import LocalActivityImage from './LocalActivityImage';
 import { getLocalActivityListingCover, getCategoryDisplayLabel } from './localImageUtils';
 import type { Activity } from '@/app/Activity/Data/types';
-import { CATEGORIES } from '@/app/Activity/Data/activitiesdata';
+import { CATEGORIES, formatActivityDate } from '@/app/Activity/Data/activitiesdata';
 
 interface ActivityCardProps {
   activity: Activity;
@@ -26,11 +26,7 @@ function buildDetailHref(activity: Activity): string {
 }
 
 export default function ActivityCard({ activity, index = 0 }: ActivityCardProps) {
-  const formattedDate = new Date(activity.date).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  const formattedDate = formatActivityDate(activity.date, activity.endDate, 'short');
 
   const detailHref = buildDetailHref(activity);
 
@@ -44,16 +40,18 @@ export default function ActivityCard({ activity, index = 0 }: ActivityCardProps)
       <div className="h-1 bg-[#F59E0B] w-full flex-shrink-0" />
 
       {/* Image */}
-      <div className="relative h-48 overflow-hidden flex-shrink-0">
-        <LocalActivityImage
-          src={getLocalActivityListingCover(activity.categorySlug, activity.slug)}
-          fallbackSrc={activity.image}
-          alt={activity.title}
-          fill
-          loading="lazy"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-        />
+      <div className="relative h-48 overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#0F4C81]/10 via-slate-50 to-[#F59E0B]/10">
+        {activity.hasImage !== false && (
+          <LocalActivityImage
+            src={getLocalActivityListingCover(activity.categorySlug, activity.slug)}
+            fallbackSrc={activity.image}
+            alt={activity.title}
+            fill
+            loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          />
+        )}
 
       </div>
 
@@ -71,8 +69,8 @@ export default function ActivityCard({ activity, index = 0 }: ActivityCardProps)
 
         {/* Meta */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-500 text-xs mb-3">
-          <span className="flex items-center gap-1">
-            <Calendar size={12} className="text-[#F59E0B]" aria-hidden="true" />
+          <span className="flex items-center gap-1 whitespace-nowrap">
+            <Calendar size={12} className="text-[#F59E0B] flex-shrink-0" aria-hidden="true" />
             <time dateTime={activity.date}>{formattedDate}</time>
           </span>
           <span className="flex items-center gap-1 truncate max-w-[160px]">

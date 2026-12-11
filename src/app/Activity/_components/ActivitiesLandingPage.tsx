@@ -249,10 +249,14 @@ export default function ActivitiesLandingpage({
                 <motion.div
                   key={cat.id}
                   variants={cardVariant}
-                  className="group relative overflow-hidden rounded-xl aspect-video shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer border-0"
+                  className="group relative overflow-hidden rounded-xl aspect-video bg-[#001B49] shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer border-0"
                 >
                   <LocalActivityImage
-                    src={getLocalActivityListingCover(featured.categorySlug, featured.slug)}
+                    src={
+                      featured.hasImage === false
+                        ? []
+                        : getLocalActivityListingCover(featured.categorySlug, featured.slug)
+                    }
                     alt={featured.title}
                     fill
                     loading="lazy"

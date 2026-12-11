@@ -49,7 +49,11 @@ export default async function CulturalActivityDetailPage({ params }: Props) {
           { label: 'Cultural Activity', href: '/Activity/CulturalActivities' },
           { label: activity.title },
         ]}
-        imageSrc={getLocalActivityDetailHero('culturalActivities', slug)}
+        imageSrc={
+          activity.hasImage === false
+            ? []
+            : getLocalActivityDetailHero('culturalActivities', slug)
+        }
         fallbackSrc={activity.image}
       />
       <ActivityDetailLayout
