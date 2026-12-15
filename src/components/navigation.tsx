@@ -239,11 +239,6 @@ export default function Navigation() {
     
     },
 
-    {
-      name: "Downloads",
-      href: "",
-    }
-
 
 
    ];
