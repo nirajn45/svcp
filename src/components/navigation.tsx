@@ -236,6 +236,12 @@ export default function Navigation() {
     {
       name : "Careers & Opportunities" ,
       href : "/careers"
+    
+    },
+
+    {
+      name: "Downloads",
+      href: "",
     }
 
 
