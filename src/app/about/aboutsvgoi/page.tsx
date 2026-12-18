@@ -17,10 +17,11 @@ const Page = () => {
                   About <span className="text-[#fea700]">SVGOI</span>
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed">
-                  Swami Vivekanand Group of Institutes, established in 2004, is
-                  one of the leading educational groups in North India, located in
-                  Banur, Punjab. The group is committed to providing quality
-                  education, skill development, and holistic growth to students.
+                     Swami Vivekanand Group of Institutes (SVGOI), established in 2004
+    under the aegis of Shri Raghunath Rai Memorial Educational &amp;
+    Charitable Trust (Regd.), represents the Trust&apos;s enduring
+    commitment to quality education, professional excellence, and
+    societal transformation.
                 </p>
               </div>
 
