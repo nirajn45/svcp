@@ -324,7 +324,7 @@ const Page = () => {
               <div className="absolute -inset-2 bg-linear-to-br from-[#F59E0B]/20 to-[#0F4C81]/10 rounded-3xl blur-sm opacity-60 group-hover:opacity-100 transition-all duration-500" />
               <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/amit-goyal.jpg"
+                  src="/AmitGoyal-image/amitgoyal.jpg.jpeg"
                   alt="amit goyal"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
