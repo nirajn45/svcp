@@ -324,8 +324,8 @@ const Page = () => {
               <div className="absolute -inset-2 bg-linear-to-br from-[#F59E0B]/20 to-[#0F4C81]/10 rounded-3xl blur-sm opacity-60 group-hover:opacity-100 transition-all duration-500" />
               <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl">
                 <Image
-                  src="https://sm7p82l93d.ufs.sh/f/zpMFlB41AFrhx7s1aJTqPzmp1ofYAyVMtEcFNh9bBkJs2Z6j"
-                  alt="Prof. (Dr.) Sanjeev Mittal"
+                  src="/amit-goyal.jpg"
+                  alt="amit goyal"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover object-top hover:scale-105 transition-all duration-500"
