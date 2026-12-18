@@ -43,7 +43,7 @@ export default function Navigation() {
       subItems: [
         { name: "About SVCP", href: "/about/aboutsvcp" },
         { name: "About SVGOI", href: "/about/aboutsvgoi" },
-        { name: "About SRNRMECT", href: "/about/aboutSRNRMECT" },
+      
         {
           name: "Affiliated College / Affiliating University",
           href: "/about/AffiliatedCollege",
@@ -161,10 +161,7 @@ export default function Navigation() {
       name: "Curricular & Co-curricular Activities",
       href: "/Activity/curricularActivities",
     },
-    {
-      name: "NSS",
-      href: "/Activity/Nss",
-    },
+    
     {
       name: "NCC",
       href: "/Activity/Ncc",

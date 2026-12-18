@@ -334,7 +334,7 @@ const Page = () => {
               </div>
               {/* Name overlay */}
               <div className="absolute bottom-6 left-6 bg-[#0F4C81]/95 backdrop-blur-md text-white px-6 py-4 rounded-2xl border border-white/20 shadow-2xl z-20 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                <p className="font-bold text-lg md:text-xl">Dr. Manish Goswami</p>
+                <p className="font-bold text-lg md:text-xl">Dr. Amit Goyal</p>
                 <p className="text-[#F59E0B] text-sm md:text-base font-semibold mt-1">Principal, SVCP</p>
               </div>
             </div>
@@ -350,6 +350,7 @@ const Page = () => {
                   <div>
                     <span className="text-sm font-bold uppercase tracking-widest text-[#F59E0B]">
                       From the Principal
+
                     </span>
                     <h3 className="text-2xl font-extrabold text-[#0F4C81] mt-1">
                       Principal&apos;s Message

@@ -130,7 +130,7 @@ const IQACPage = () => {
                   Dr. Meenakshi Rana
                 </h3>
                 <p className="text-sm text-gray-600 mt-1.5 leading-snug">
-                  Associate Professor (Pharmaceutical Chemistry)
+                  Professor (Pharmaceutical Chemistry)
                 </p>
                 <div className="mt-3 inline-block px-3.5 py-1 rounded-full bg-[#F59E0B]/10 border border-[#F59E0B]/30 text-xs font-semibold text-[#0F4C81]">
                   Coordinator – IQAC
