@@ -1,7 +1,20 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { GraduationCap, ChevronLeft, ChevronRight, Building2, Users, Award } from "lucide-react";
+import {
+  GraduationCap,
+  ChevronLeft,
+  ChevronRight,
+  Building2,
+  Users,
+  Award,
+  Eye,
+  Globe,
+  BookOpen,
+  ShieldCheck,
+  Briefcase,
+  FlaskConical,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
@@ -174,6 +187,144 @@ const Page = () => {
                   Premier Pharmacy Institute
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Our Vision & Our Mission ─────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 space-y-16 md:space-y-20">
+          {/* Section A: Our Vision – Option 2 Premium Design */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="relative overflow-hidden rounded-3xl bg-[#123F63] text-white p-8 md:p-12 lg:p-16 shadow-xl hover:shadow-2xl transition-shadow duration-300"
+          >
+            {/* Subtle decorative glow */}
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#F5B52E]/10 blur-3xl" />
+
+            {/* Top-right Vision Icon */}
+            <div className="absolute top-6 right-6 md:top-10 md:right-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/15 text-[#F5B52E]">
+              <Eye className="h-6 w-6" />
+            </div>
+
+            <div className="relative z-10 max-w-4xl">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F5B52E] mb-3">
+                SVCP • OUR VISION
+              </span>
+
+              <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+                Our Vision
+              </h2>
+
+              {/* Short decorative gold underline */}
+              <div className="w-16 h-1 bg-[#F5B52E] rounded-full mt-4 mb-6" />
+
+              <p className="text-lg md:text-xl font-medium text-[#F5B52E] mb-5">
+                Empowering the Future of Pharmacy
+              </p>
+
+              <p className="text-lg md:text-xl text-white/90 leading-relaxed text-justify">
+                To impart Pharmacy education and train the students to meet
+                emerging challenges in diverse Pharma ventures including
+                Pharmaceutical Industry, Hospitals and Clinical Research
+                Organizations.
+              </p>
+
+              {/* Subtle divider near the bottom */}
+              <div className="border-t border-white/15 mt-8 pt-6">
+                <p className="text-sm font-medium tracking-wider uppercase text-white/80">
+                  Education • Excellence • Innovation
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Section B: Our Mission – Five Professional Cards */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
+              className="text-center mb-12"
+            >
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F5B52E] mb-3">
+                SVCP • OUR MISSION
+              </span>
+              <h2 className="text-4xl md:text-5xl font-extrabold text-[#123F63]">
+                Our Mission
+              </h2>
+              <div className="w-16 h-1 bg-[#F5B52E] rounded-full mx-auto mt-4" />
+            </motion.div>
+
+            <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+              {[
+                {
+                  number: "01",
+                  title: "Sustainable Development",
+                  statement:
+                    "To foster graduate students who actively contribute to sustainable development goals and drive positive societal changes.",
+                  icon: Globe,
+                },
+                {
+                  number: "02",
+                  title: "Academic Excellence",
+                  statement:
+                    "To provide students with a solid foundation through fundamental courses and advanced instruction in pharmaceutical fields while developing scientific curiosity, and competitive skills to help them succeed in their particular fields.",
+                  icon: BookOpen,
+                },
+                {
+                  number: "03",
+                  title: "Professional Ethics",
+                  statement:
+                    "To inculcate competency, honesty, accountability, responsibility and ethical conduct.",
+                  icon: ShieldCheck,
+                },
+                {
+                  number: "04",
+                  title: "Skilled Professionals",
+                  statement:
+                    "To develop skilled professionals, preparing graduates with the knowledge & skills to excel in various roles in the field of pharmacy.",
+                  icon: Briefcase,
+                },
+                {
+                  number: "05",
+                  title: "Research & Innovation",
+                  statement:
+                    "To promote research & innovation, encouraging students to contribute to the advancement of pharmaceutical knowledge through research.",
+                  icon: FlaskConical,
+                },
+              ].map(({ number, title, statement, icon: Icon }, index) => (
+                <motion.div
+                  key={number}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.34rem)] bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#F5B52E]/60 transition-all duration-300 flex flex-col"
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="inline-flex items-center justify-center rounded-xl bg-[#123F63]/10 text-[#123F63] font-bold text-sm px-3 py-1.5">
+                      {number}
+                    </span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5B52E]/15 text-[#123F63]">
+                      <Icon className="h-5 w-5 text-[#F5B52E]" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-[#123F63] mb-3">
+                    {title}
+                  </h3>
+
+                  <p className="text-gray-700 leading-relaxed text-base text-justify">
+                    {statement}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>

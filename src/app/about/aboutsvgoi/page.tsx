@@ -16,12 +16,16 @@ const Page = () => {
                 <h2 className="border-l-4 border-[#fea700] text-4xl pl-6 md:text-5xl font-bold text-gray-900 mb-4">
                   About <span className="text-[#fea700]">SVGOI</span>
                 </h2>
-                <p className="text-lg text-gray-600 leading-relaxed">
+                <p
+                  className="text-lg text-gray-600 leading-relaxed text-justify"
+                  style={{ textJustify: "inter-word" }}
+                >
                      Swami Vivekanand Group of Institutes (SVGOI), established in 2004
     under the aegis of Shri Raghunath Rai Memorial Educational &amp;
     Charitable Trust (Regd.), represents the Trust&apos;s enduring
     commitment to quality education, professional excellence, and
     societal transformation.
+    
                 </p>
               </div>
 
