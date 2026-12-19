@@ -25,13 +25,13 @@ const stagger = {
 // ── Data ─────────────────────────────────────────────────────────────────────
 
 const committeeMembers = [
-  { sNo: 1, name: "Dr. Manish Goswami", designation: "Principal",                       role: "Committee Convener",    roleType: "convener" },
+  { sNo: 1, name: "Dr. Amit Goyal", designation: "Principal",                       role: "Committee Convener",    roleType: "convener" },
   { sNo: 2, name: "Dr. Swikriti",       designation: "Professor",                        role: "Committee Coordinator", roleType: "coordinator" },
   { sNo: 3, name: "Dr. Damit Kumar",    designation: "Associate Professor",              role: "Member",                roleType: "member" },
-  { sNo: 4, name: "Ms. Priya",          designation: "Assistant Professor",              role: "Member",                roleType: "member" },
+  { sNo: 4, name: "Dr. Nikita",          designation: "Assistant Professor",              role: "Member",                roleType: "member" },
   { sNo: 5, name: "Ms. Diksha Soni",    designation: "Assistant Professor",              role: "Member",                roleType: "member" },
   { sNo: 6, name: "Mr. Mani Ram",       designation: "Hostel Warden (Boys)",             role: "Member",                roleType: "member" },
-  { sNo: 7, name: "Ms. Pushpa Goyal",   designation: "Hostel Warden (Girls)",            role: "Member",                roleType: "member" },
+  { sNo: 7, name: "Ms. kusumi jaguri",   designation: "Hostel Warden (Girls)",            role: "Member",                roleType: "member" },
   { sNo: 8, name: "SHO, Banur",         designation: "Police Administration (External)", role: "Member",                roleType: "member" },
 ];
 

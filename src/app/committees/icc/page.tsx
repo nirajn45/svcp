@@ -35,7 +35,7 @@ const committeeMembers = [
     sNo: 2,
     category: "Teaching Faculty Member",
     type: "teaching",
-    name: "Mr. Anshu Gupta",
+    name: "Dr. Deepak Garg",
     designation: "Associate Professor",
     contact: "9417141755",
   },

@@ -38,7 +38,7 @@ const committeeMembers = [
     type: "faculty",
     members: [
       { name: "Dr. Swikriti",       designation: "Professor" },
-      { name: "Dr. Meenakshi Rana", designation: "Associate Professor" },
+      { name: "Dr. Meenakshi Rana", designation: "Professor" },
       { name: "Dr. Damit Kumar",    designation: "Associate Professor" },
     ],
   },

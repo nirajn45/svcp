@@ -25,7 +25,7 @@ const stagger = {
 const committeeMembers = [
   {
     sNo: 1,
-    name: "Dr. Manish Goswami",
+    name: "Dr. Amit Goyal",
     designation: "Principal",
     role: "Chairperson",
     type: "chair",
