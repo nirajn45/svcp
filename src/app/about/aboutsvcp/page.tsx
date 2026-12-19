@@ -223,11 +223,11 @@ const Page = () => {
               {/* Short decorative gold underline */}
               <div className="w-16 h-1 bg-[#F5B52E] rounded-full mt-4 mb-6" />
 
-              <p className="text-lg md:text-xl font-medium text-[#F5B52E] mb-5">
+              <p className="text-lg md:text-xl font-semibold text-[#F5B52E] mb-5">
                 Empowering the Future of Pharmacy
               </p>
 
-              <p className="text-lg md:text-xl text-white/90 leading-relaxed text-justify">
+              <p className="text-lg text-white/90 leading-relaxed">
                 To impart Pharmacy education and train the students to meet
                 emerging challenges in diverse Pharma ventures including
                 Pharmaceutical Industry, Hospitals and Clinical Research
@@ -252,9 +252,9 @@ const Page = () => {
               transition={{ duration: 0.5 }}
               className="text-center mb-12"
             >
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F5B52E] mb-3">
+              {/* <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F5B52E] mb-3">
                 SVCP • OUR MISSION
-              </span>
+              </span> */}
               <h2 className="text-4xl md:text-5xl font-extrabold text-[#123F63]">
                 Our Mission
               </h2>
@@ -320,7 +320,7 @@ const Page = () => {
                     {title}
                   </h3>
 
-                  <p className="text-gray-700 leading-relaxed text-base text-justify">
+                  <p className="text-gray-700 leading-relaxed text-base">
                     {statement}
                   </p>
                 </motion.div>
